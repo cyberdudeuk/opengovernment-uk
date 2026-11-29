@@ -43,6 +43,7 @@ tools/refdata.py        reference data lineage, matched against data.gov.uk
 tools/trends.py         public bodies 2012-2024 from the official editions; 2020 baseline reconciled with today
 tools/functions.py      back-office classes: A (exists for government) and B (back office as one line of business)
 tools/scenarios.py      evolution, reform and revolution to 2030 (modelled, assumptions editable)
+tools/escape_check.py   every value the page script writes into an HTML attribute is escaped (--negative proves it catches one that isn't)
 tools/corporations.py   one family tree per trading fund and public corporation, grouped by owner; adds council- and NHS-owned companies from sources/evidence/council-nhs-companies.json
 tools/design.py         the design system: tokens to one stylesheet, the shared page shell, the design system page and its guards
 tools/localgov.py       local government under the English Devolution and Community Empowerment Act 2026 (current and planned)
