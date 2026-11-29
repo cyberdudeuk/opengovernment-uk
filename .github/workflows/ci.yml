@@ -23,6 +23,8 @@ jobs:
         run: reuse lint
       - name: Lint (fails on any finding)
         run: ruff check tools
+      - name: Every value the page script writes into an HTML attribute is escaped (OG-D85; negative)
+        run: python tools/escape_check.py && python tools/escape_check.py --negative
       - name: Accountability checks
         run: python tools/check.py
       - name: Every check fails when it should
