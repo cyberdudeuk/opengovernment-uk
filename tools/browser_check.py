@@ -28,6 +28,10 @@ MAST = """(() => { const W = document.documentElement.clientWidth, m = document.
   return out; })()"""
 
 
+ICONS = """(() => [...document.querySelectorAll('svg')].filter(v => v.querySelector('use[href^="#i-"]') && v.getBoundingClientRect().width > 48)
+  .map(v => 'icon drawn ' + Math.round(v.getBoundingClientRect().width) + 'px wide in ' + ((v.parentElement.closest('[id]') || {}).id || v.parentElement.className)))()"""
+
+
 def serve(root):
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
@@ -60,6 +64,7 @@ def check(base, pages):
                     if n == "index.html":
                         g, c = pg.locator("#bullseye .glyph").count(), pg.locator("#bullseye .ncode").count()
                         if (g, c) != (15, 7): bad.append(f"{tag}: bullseye has {g} icons and {c} nation codes (expected 15 and 7)")
+                    bad += [f"{tag}: {x}" for x in pg.evaluate(ICONS)]
                     bad += [f"{tag}: script error: {e}" for e in errs]
                     ov = pg.evaluate("document.documentElement.scrollWidth - innerWidth")
                     if ov > 1: bad.append(f"{tag}: page overflows sideways by {ov}px")
@@ -85,6 +90,12 @@ def check(base, pages):
                         if q == "#hmQ":  # OG-D80: choosing a suggestion on the portal page must close the panel
                             pg.locator(f"{q}r a", has_text="Met Office").first.click(); pg.wait_for_timeout(600)
                             if pg.locator(f"{q}r").is_visible(): bad.append(f"{tag}: search panel stayed open after choosing a suggestion")
+                    if n == "index.html" and pg.locator("#cpQ").count():  # OG-D84 (last, as it unhides a section): an icon in a tree note grew to the full width on a phone
+                        pg.evaluate("() => { const c = document.querySelector('#s-ttf'); for (let e = c; e; e = e.parentElement) if (e.hidden) e.hidden = false; document.querySelector('#cpt-local')?.click(); }")
+                        pg.fill("#cpQ", "Lothian Buses"); pg.wait_for_timeout(300)
+                        if not pg.locator("#cpOut", has_text="Edinburgh Transport Holdings").count(): bad.append(f"{tag}: Lothian Buses not found under Edinburgh Transport Holdings")
+                        bad += [f"{tag}: {x}" for x in pg.evaluate(ICONS)]
+                        pg.fill("#cpQ", "")
                     pg.close()
         b.close()
     return bad
@@ -94,10 +105,10 @@ def main():
     if "--negative" in sys.argv:
         import tempfile
         with tempfile.TemporaryDirectory() as d:
-            (pathlib.Path(d) / "bad.html").write_text('<!DOCTYPE html><html><body><div style="width:3000px">wide</div><script>null.x</script></body></html>')
+            (pathlib.Path(d) / "bad.html").write_text('<!DOCTYPE html><html><body><div style="width:3000px">wide</div><p class="fl"><svg style="width:300px"><use href="#i-link"/></svg></p><script>null.x</script></body></html>')
             srv = serve(d); found = check(f"http://127.0.0.1:{srv.server_address[1]}", ["bad.html"]); srv.shutdown()
-        if not any("script error" in x for x in found) or not any("overflows" in x for x in found): sys.exit("browser negative: not caught: " + "; ".join(found))
-        print("browser negative: a script error and sideways overflow are both caught"); return
+        if not any("script error" in x for x in found) or not any("overflows" in x for x in found) or not any("icon drawn" in x for x in found): sys.exit("browser negative: not caught: " + "; ".join(found))
+        print("browser negative: a script error, sideways overflow and an oversized icon are all caught"); return
     srv = serve(ROOT / "docs")
     bad = check(f"http://127.0.0.1:{srv.server_address[1]}", PAGES); srv.shutdown()
     if bad: sys.exit("browser: " + "; ".join(bad[:12]) + (f" (+{len(bad) - 12} more)" if len(bad) > 12 else ""))

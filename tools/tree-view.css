@@ -57,7 +57,7 @@
 .cptree .crumb{font-size:.85rem;margin:2px 0;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .cptree .crumb svg{width:14px;height:14px;color:var(--gold)}
 .kchip{display:inline-block;font-size:.72rem;border-radius:999px;padding:1px 8px;margin-left:6px;border:1px solid currentColor;vertical-align:1px}
-.kchip.k-trading-fund{color:var(--gold)} .kchip.k-non-financial{color:var(--sea)} .kchip.k-financial{color:var(--navy)} .kchip.k-central-bank{color:var(--red)}
+.kchip.k-trading-fund{color:var(--gold)} .kchip.k-non-financial{color:var(--sea)} .kchip.k-financial{color:var(--navy)} .kchip.k-central-bank{color:var(--red)} .kchip.k-council-company{color:var(--good)} .kchip.k-nhs-company{color:var(--navy)}
 @keyframes cpIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cptree{animation:none}}
 .gl+.c,.cpgrp>summary .c,.otree .grp .c{display:inline-block;margin-left:8px;font-size:.72rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 7px}
@@ -72,7 +72,7 @@
 .lglist li{padding:6px 0;border-top:1px dashed var(--line)}
 .src{font-size:.78rem;color:var(--muted)} .src a{color:var(--muted)}
 .lgst{display:inline-block;font-size:.72rem;font-weight:600;border-radius:999px;padding:1px 8px;border:1px solid currentColor;vertical-align:1px}
-.lgst.current,.lgst.decided{color:var(--good)} .lgst.planned,.lgst.minded-to{color:var(--gold)} .lgst.review{color:var(--red)}
+.lgst.current,.lgst.decided{color:var(--good)} .lgst.planned,.lgst.minded-to{color:var(--gold)} .lgst.review{color:var(--red)} .lgst.cp-liquidation{color:var(--gold)} .lgst.cp-dissolved{color:var(--red)}
 .lgh{margin:16px 0 4px}
 .lgareas{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .lgarea{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper);animation:cpIn .35s ease-out both}

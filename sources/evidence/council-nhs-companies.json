@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "title": "Companies owned by councils and NHS bodies that the ONS public-corporation list does not name",
+    "what": "Each company's number, status, incorporation date and its corporate persons with significant control, as the Companies House register shows them. Only bodies and companies are recorded as owners; individuals are never named.",
+    "read": "2026-11-29",
+    "source": {
+      "name": "Companies House: company overview and persons with significant control (public register pages)",
+      "url": "https://find-and-update.company-information.service.gov.uk/",
+      "owner": "Companies House",
+      "licence": "Companies House register information, reusable under the Open Government Licence v3.0"
+    },
+    "lead": {
+      "name": "gds-dtx discussion 3: How should we classify council-owned trading companies?",
+      "url": "https://github.com/orgs/gds-dtx/discussions/3",
+      "used_for": "the list of companies to look up, each company's sub-type and its web domain. The domains are as given there and have not been checked here."
+    },
+    "share_bands": {
+      "75+": "75% or more of the shares",
+      "50-75": "more than 50% but not more than 75% of the shares",
+      "25-50": "more than 25% but not more than 50% of the shares",
+      "appoints": "the right to appoint or remove a majority of the board (no share band shown)",
+      "llp": "control of a limited liability partnership (members, not shares)"
+    },
+    "subtypes": {
+      "shared-services": ["Shared services company", "Provides back-office or ICT services to the councils that own it, usually under the Teckal exemption from procurement rules."],
+      "trading": ["Council trading company", "A company a council set up to trade, often selling services to other public bodies as well as its owner (sometimes called a LATCo)."],
+      "care": ["Care company", "Provides adult social care for the councils that own it."],
+      "children": ["Children's services trust", "Runs a council's statutory children's services on its behalf."],
+      "regeneration": ["Regeneration or development company", "Builds homes or regenerates land for the council that owns it."],
+      "energy": ["Council energy company", "Supplied gas or electricity. Most have closed; their domains can outlive them."],
+      "transport": ["Council transport company", "Runs buses or trams for the councils that own it."],
+      "holding": ["Holding company", "Exists to own other council companies."],
+      "nhs-subsidiary": ["NHS subsidiary company", "Wholly owned by an NHS trust, usually for estates, facilities or procurement."]
+    },
+    "not_added": [
+      {"name": "Northumbria Healthcare Facilities Management Ltd", "number": "07913048", "why": "Companies House shows an individual, not the trust, as the person with significant control, so ownership by the trust is not confirmed there."},
+      {"name": "Place Partnership Ltd", "number": "09484378", "why": "Companies House shows an individual as the person with significant control; the councils' ownership is not confirmed there. In liquidation."},
+      {"name": "Capital Letters (London) Ltd", "number": "11729699", "why": "The only corporate controller shown (London Borough of Tower Hamlets) has ceased; the active one is an individual. In liquidation."},
+      {"name": "Together Energy Ltd", "number": "SC533489", "why": "Warrington Borough Council holds more than 25% but not more than 50%; public control is not shown. In liquidation."},
+      {"name": "The Education People", "number": null, "why": "No matching company found by name; the closest match is an unrelated company."},
+      {"name": "Xentrall Shared Services", "number": null, "why": "No company of that name found; it may be a partnership between councils rather than a company."}
+    ],
+    "already_in_register": ["Berneslai Homes Ltd", "Cardiff City Transport Services Ltd", "Cheltenham Borough Homes Ltd", "Lothian Buses plc", "Newport Transport Ltd", "Nottingham City Homes Ltd", "Stockport Homes Ltd", "Wolverhampton Homes Ltd"]
+  },
+  "companies": [
+    {"number": "09041662", "name": "Strata Service Solutions Ltd", "subtype": "shared-services", "status": "active", "incorporated": "2014-05-15", "domain": "strata.solutions", "nation": "EN",
+     "owners": [{"id": "local-authority:EXE", "band": "25-50"}, {"id": "local-authority:EDE", "band": "25-50"}, {"id": "local-authority:TEI", "band": "25-50"}]},
+    {"number": "05694657", "name": "Norse Group Ltd", "subtype": "trading", "status": "active", "incorporated": "2006-02-01", "domain": "norsegroup.co.uk", "nation": "EN",
+     "owners": [{"id": "local-authority:NFK", "band": "appoints"}]},
+    {"number": "10887284", "name": "Repton Property Developments Ltd", "subtype": "regeneration", "status": "active", "incorporated": "2017-07-27", "domain": "reptonproperty.co.uk", "nation": "EN",
+     "owners": [{"id": "local-authority:NFK", "band": "75+"}]},
+    {"number": "11735631", "name": "Global Commercial Services Group Ltd", "subtype": "holding", "status": "active", "incorporated": "2018-12-19", "domain": "commercialservices.org.uk", "nation": "EN",
+     "owners": [{"id": "local-authority:KEN", "band": "75+"}]},
+    {"number": "05858177", "name": "Commercial Services Kent Ltd", "subtype": "trading", "status": "active", "incorporated": "2006-06-26", "domain": null, "nation": "EN",
+     "owners": [{"id": "companies-house:11735631", "band": "75+"}]},
+    {"number": "11242115", "name": "Cantium Business Solutions Ltd", "subtype": "shared-services", "status": "active", "incorporated": "2018-03-08", "domain": "cantium.solutions", "nation": "EN",
+     "owners": [{"id": "companies-house:11735631", "band": "75+"}]},
+    {"number": "10079679", "name": "Invicta Law Ltd", "subtype": "trading", "status": "active", "incorporated": "2016-03-23", "domain": "invicta.law", "nation": "EN",
+     "owners": [{"id": "companies-house:11735631", "band": "75+"}]},
+    {"number": "07630156", "name": "Optalis Ltd", "subtype": "care", "status": "active", "incorporated": "2011-05-11", "domain": "optalis.org", "nation": "EN",
+     "owners": [{"id": "local-authority:WOK", "band": "25-50"}, {"id": "local-authority:WNM", "band": "25-50"}]},
+    {"number": "09598549", "name": "Corserv Ltd", "subtype": "holding", "status": "active", "incorporated": "2015-05-19", "domain": null, "nation": "EN",
+     "owners": [{"id": "local-authority:CON", "band": "75+"}]},
+    {"number": "15034921", "name": "Cormac Solutions Ltd", "subtype": "trading", "status": "active", "incorporated": "2023-07-28", "domain": "cormacltd.co.uk", "nation": "EN",
+     "owners": [{"id": "companies-house:09598549", "band": "75+"}]},
+    {"number": "04161448", "name": "Liverpool Streetscene Services Ltd", "subtype": "trading", "status": "liquidation", "incorporated": "2001-02-15", "domain": "liverpoolstreetscene.co.uk", "nation": "EN",
+     "owners": [{"id": "local-authority:LIV", "band": "75+"}]},
+    {"number": "12258436", "name": "Cheshire West Recycling Ltd", "subtype": "trading", "status": "active", "incorporated": "2019-10-12", "domain": "cwrecycling.co.uk", "nation": "EN",
+     "owners": [{"id": "local-authority:CHW", "band": "75+"}]},
+    {"number": "SO300990", "name": "City Building (Glasgow) LLP", "subtype": "trading", "status": "active", "incorporated": "2006-07-14", "domain": "citybuildingglasgow.co.uk", "nation": "SC",
+     "owners": [{"id": "ons-name:glasgow-city-council", "band": "llp"}],
+     "note": "Wheatley Housing Group Ltd, a housing association, is also a member with significant control; it is not a public body, so it is not shown as an owner."},
+    {"number": "SC443895", "name": "Edinburgh Transport Holdings Ltd", "subtype": "holding", "status": "active", "incorporated": "2013-02-28", "domain": null, "nation": "SC",
+     "owners": [{"id": "ons-name:edinburgh-city-council", "band": "75+"}]},
+    {"number": "SC451434", "name": "Edinburgh Trams Ltd", "subtype": "transport", "status": "active", "incorporated": "2013-06-03", "domain": "edinburghtrams.com", "nation": "SC",
+     "owners": [{"id": "companies-house:SC443895", "band": "75+"}]},
+    {"number": "10762047", "name": "Birmingham Children's Trust CIC", "subtype": "children", "status": "active", "incorporated": "2017-05-09", "domain": "birminghamchildrenstrust.co.uk", "nation": "EN",
+     "owners": [{"id": "local-authority:BIR", "band": "75+"}]},
+    {"number": "08805834", "name": "Doncaster Children's Services Trust Ltd", "subtype": "children", "status": "dissolved", "incorporated": "2013-12-06", "domain": "doncasterchildrenstrust.co.uk", "nation": "EN",
+     "owners": [{"id": "local-authority:DNC", "band": "75+"}]},
+    {"number": "10635656", "name": "Be First (Regeneration) Ltd", "subtype": "regeneration", "status": "active", "incorporated": "2017-02-23", "domain": "befirst.london", "nation": "EN",
+     "owners": [{"id": "local-authority:BDG", "band": "75+"}]},
+    {"number": "09578014", "name": "Brick by Brick Croydon Ltd", "subtype": "regeneration", "status": "liquidation", "incorporated": "2015-05-06", "domain": "wearebrickbybrick.com", "nation": "EN",
+     "owners": [{"id": "local-authority:CRY", "band": "75+"}]},
+    {"number": "08053212", "name": "Robin Hood Energy Ltd", "subtype": "energy", "status": "dissolved", "incorporated": "2012-05-01", "domain": "robinhoodenergy.co.uk", "nation": "EN",
+     "owners": [{"id": "local-authority:NGM", "band": "75+"}]},
+    {"number": "09485669", "name": "Bristol Holding Ltd", "subtype": "holding", "status": "active", "incorporated": null, "domain": null, "nation": "EN",
+     "owners": [{"id": "local-authority:BST", "band": "75+"}]},
+    {"number": "09135084", "name": "BE 2020 Ltd (formerly Bristol Energy Ltd)", "subtype": "energy", "status": "dissolved", "incorporated": "2014-07-17", "domain": "bristol-energy.co.uk", "nation": "EN",
+     "owners": [{"id": "companies-house:09485669", "band": "75+"}]},
+    {"number": "11258001", "name": "Calderdale and Huddersfield Solutions Ltd", "subtype": "nhs-subsidiary", "status": "active", "incorporated": "2018-03-15", "domain": "chs-limited.co.uk", "nation": "EN",
+     "owners": [{"id": "nhs-ods:RWY", "band": "75+"}]},
+    {"number": "11180120", "name": "RFL Property Services Ltd", "subtype": "nhs-subsidiary", "status": "active", "incorporated": "2018-01-31", "domain": "rflps.co.uk", "nation": "EN",
+     "owners": [{"id": "nhs-ods:RAL", "band": "75+"}]}
+  ],
+  "owned_members": [
+    {"id": "ons-name:lothian-buses-plc", "owner": "companies-house:SC443895", "band": "75+", "number": "SC096849",
+     "why": "ONS names no parent for Lothian Buses, so the register could not say who owns it. Companies House shows Edinburgh Transport Holdings Ltd with 75% or more, and The City of Edinburgh Council with 75% or more of that holding company. Companies House shows no other holder above 25%; the discussion says three other Lothian councils hold the rest."}
+  ]
+}

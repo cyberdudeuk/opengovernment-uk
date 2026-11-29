@@ -583,6 +583,22 @@
    ]
   },
   {
+   "@id": "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R51",
+   "@type": "Requirement",
+   "name": "Companies owned by councils and NHS trusts that ONS does not list, read from the Companies House register with their status and corporate owners (never individuals), grouped with the public corporations under their owners, and used to name an owner only where the official sources give none",
+   "priority": "Must",
+   "status": "Done",
+   "serves": [
+    "https://cyberdudeuk.github.io/opengovernment-uk/trace#N1",
+    "https://cyberdudeuk.github.io/opengovernment-uk/trace#N4",
+    "https://cyberdudeuk.github.io/opengovernment-uk/trace#N7"
+   ],
+   "metBy": [
+    "https://cyberdudeuk.github.io/opengovernment-uk/trace#C-CORP",
+    "https://cyberdudeuk.github.io/opengovernment-uk/trace#C-PORTAL"
+   ]
+  },
+  {
    "@id": "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R49",
    "@type": "Requirement",
    "name": "ONS sponsor codes resolve only through the guide's own abbreviation list",
@@ -1094,6 +1110,7 @@
     "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R47",
     "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R48",
     "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R50",
+    "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R51",
     "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R49",
     "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R37"
    ]
@@ -1142,6 +1159,7 @@
     "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R47",
     "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R48",
     "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R50",
+    "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R51",
     "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R49",
     "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R37"
    ]
@@ -1300,6 +1318,7 @@
     "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R47",
     "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R48",
     "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R50",
+    "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R51",
     "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R49",
     "https://cyberdudeuk.github.io/opengovernment-uk/trace#OG-R37"
    ]

@@ -460,6 +460,20 @@
     "C-PORTAL"
    ]
   ],
+  "OG-R51": [
+   "Companies owned by councils and NHS trusts that ONS does not list, read from the Companies House register with their status and corporate owners (never individuals), grouped with the public corporations under their owners, and used to name an owner only where the official sources give none",
+   "Must",
+   "Done",
+   [
+    "N1",
+    "N4",
+    "N7"
+   ],
+   [
+    "C-CORP",
+    "C-PORTAL"
+   ]
+  ],
   "OG-R49": [
    "ONS sponsor codes resolve only through the guide's own abbreviation list",
    "Must",
@@ -804,6 +818,7 @@
     "OG-R47",
     "OG-R48",
     "OG-R50",
+    "OG-R51",
     "OG-R49",
     "OG-R37"
    ]
@@ -850,6 +865,7 @@
     "OG-R47",
     "OG-R48",
     "OG-R50",
+    "OG-R51",
     "OG-R49",
     "OG-R37"
    ]
@@ -994,6 +1010,7 @@
     "OG-R47",
     "OG-R48",
     "OG-R50",
+    "OG-R51",
     "OG-R49",
     "OG-R37"
    ]

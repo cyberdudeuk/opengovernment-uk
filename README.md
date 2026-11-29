@@ -13,7 +13,7 @@ It isn't an official government list and it isn't affiliated with any public bod
 | Records | 3,477 bodies (2,824 open): departments, agencies, non-departmental bodies, councils, NHS bodies, devolved bodies, public corporations, Crown Dependencies and Overseas Territories |
 | Accountability | 2,522 links, each naming its source, where in the source and how the names were matched; 2,581 open bodies (91%) traced to an elected body |
 | Money | Government funding and spend (Public Bodies Directory 2023/24); 654 PFI and PF2 contracts with their project companies and investors |
-| Ownership | Companies House controllers, GLEIF consolidation parents, ONS parent companies; trading funds and public corporations |
+| Ownership | Companies House controllers, GLEIF consolidation parents, ONS parent companies; trading funds and public corporations; companies owned by councils and NHS trusts that ONS does not list (from Companies House) |
 | Open standards | W3C ORG, DCAT 3, CSVW, SKOS; **BODS 0.4** (Beneficial Ownership Data Standard) with a public-sector extension |
 
 ## Feeds
@@ -43,7 +43,7 @@ tools/refdata.py        reference data lineage, matched against data.gov.uk
 tools/trends.py         public bodies 2012-2024 from the official editions; 2020 baseline reconciled with today
 tools/functions.py      back-office classes: A (exists for government) and B (back office as one line of business)
 tools/scenarios.py      evolution, reform and revolution to 2030 (modelled, assumptions editable)
-tools/corporations.py   one family tree per trading fund and public corporation, grouped by owner
+tools/corporations.py   one family tree per trading fund and public corporation, grouped by owner; adds council- and NHS-owned companies from sources/evidence/council-nhs-companies.json
 tools/design.py         the design system: tokens to one stylesheet, the shared page shell, the design system page and its guards
 tools/localgov.py       local government under the English Devolution and Community Empowerment Act 2026 (current and planned)
 tools/sameas.py         one record per body: combines records that are the same body seen by different sources
