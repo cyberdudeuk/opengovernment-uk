@@ -130,12 +130,23 @@ def c_ana_fold(T):
 CHECKS.append(c_ana_fold)
 
 JS_SRC = (ROOT / "tools" / "tree-view.js").read_text()
-SAFE_ATTR = re.compile(r'="\$\{(?:esc|fmt|toHash|icon)\(|="\$\{i (?:\? -1 : 0|=== 0)\}|="\$\{cls\}')
+SAFE_ATTR = re.compile(r'^(?:esc|fmt|toHash|icon|encodeURIComponent)\(|^i(?: \? -1 : 0| === 0)?$|^cls$'
+                       r'|^\[(?:"\w+",?)+\]\[i\]$|^\(r\[1\] / max \* 100\)\.toFixed\(1\)$|^/[\w|]+/\.test\(x\.status\) \? "\w+" : "\w+"$')
+ATTR_VAL = re.compile(r'\w+="[^"<>]*?\$\{[^{}]{1,80}\}[^"<>]*"')
 def c_html_attrs_escaped(T):
-    """OG-D85: a value written into an HTML attribute in the page script goes through esc() (CodeQL js/xss-through-dom on pull request 11: data read from the page's embedded JSON reached innerHTML unescaped)"""
+    """OG-D85: every value written into an HTML attribute in the page script goes through esc() unless it is a constant (CodeQL js/xss-through-dom on pull requests 11 and 12: data read from the page's embedded JSON reached innerHTML unescaped)"""
     js = T.get("_js", JS_SRC)
-    return [m.group(0)[:60] for m in re.finditer(r'="\$\{[^}]{0,60}\}', js) if not SAFE_ATTR.match(m.group(0))]
+    return sorted({x for a in ATTR_VAL.findall(js) for x in re.findall(r'\$\{([^{}]{1,80})\}', a) if not SAFE_ATTR.match(x.strip())})
 CHECKS.append(c_html_attrs_escaped)
+
+def c_link_helpers_escaped(T):
+    """OG-D86: the page patcher rewrites toHash() and icon() so they end in esc(), because every href="#org-..." and <use href> passes through them (CodeQL js/xss-through-dom on pull request 12). Reads the patcher, not docs/index.html: the patcher runs these checks before it writes the page, and fresh_check (OG-D76) proves the page equals the patcher's output"""
+    src = T.get("_patcher")
+    if src is None:
+        src = (ROOT / "tools" / "patch_portal.py").read_text(encoding="utf-8")
+    want = ["'const toHash = id => esc(", 'href="#i-${esc(n)}"']
+    return [w for w in want if w not in src]
+CHECKS.append(c_link_helpers_escaped)
 
 def breakers(T):
     """One deliberate break per check. Each must make exactly its check fail."""
@@ -145,6 +156,7 @@ def breakers(T):
         t = copy.deepcopy(T); f(t); return t
     return {
         "c_person_rule_offices": None,
+        "c_link_helpers_escaped": b(lambda t: t.update(_patcher='h = once(h, "const toHash = id => \\"org-\\" + id", ...)')),
         "c_provenance": b(lambda t: t["edges"][0].update(ref="")),
         "c_ends": b(lambda t: t["edges"][0].update(p="invented:1")),
         "c_no_persons": b(lambda t: t["edges"][0].update(pt="Mr Example Person")),
@@ -159,7 +171,7 @@ def breakers(T):
         "c_digest": b(lambda t: t["conflicts"].append({"id": k0, "views": []})),
         "c_ons_codes": b(lambda t: next(e for e in t["edges"] if e["pt"] == "SE").update(how="body: name, cleaned; sponsor: name, cleaned")),
         "c_ana_fold": b(lambda t: t.update(ana_fold={"entries": ANA_FOLD["entries"] + [{"id": "X", "kind": "body", "name": "Invented Body", "status": "to-read", "sources": [{"url": "https://example.org/"}], "origin": {"fold_row": "D073"}}, {"id": "Y", "kind": "body", "name": "Unread Body", "status": "confirmed", "sources": [], "origin": {"fold_row": "D073"}}]})),
-        "c_html_attrs_escaped": b(lambda t: t.update(_js='el.innerHTML = `<b data-n="${x[0]}">`')),
+        "c_html_attrs_escaped": b(lambda t: t.update(_js='el.innerHTML = `<b class="lgst ${a.status}">`')),
         "c_conflicts_triangulated": b(lambda t: next(c for c in t["conflicts"] if c["status"] == "contested" or c.get("decided")).update(status="resolved", reason="decided from evidence: none", decided=[])),
     }
 

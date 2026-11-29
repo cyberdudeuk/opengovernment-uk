@@ -241,6 +241,12 @@ MAST_TOOLS = _design.mast_tools(index=True)
 h = once(h, '<span class="sp"></span>', MAST_TOOLS, "masthead: search, notifications and latest changes")
 # (the wayfinder is now a tab of Find your way)
 # (signposts are now the Every section tab of Find your way)
+# OG-D86: CodeQL js/xss-through-dom (PR 12) traced record ids from the page's embedded JSON into
+# href="#..." and <use href> through toHash() and icon(). toHash already strips to [A-Za-z0-9-], but
+# the scanner does not treat that replace as escaping; ending both in esc() changes no output and
+# makes the sanitiser explicit at the one place every link is built.
+h = once(h, 'const toHash = id => "org-" + id.replace(/:/g, "--").replace(/[^A-Za-z0-9-]/g, "");', 'const toHash = id => esc("org-" + String(id).replace(/:/g, "--").replace(/[^A-Za-z0-9-]/g, ""));', "toHash escaped (OG-D86)")
+h = once(h, 'const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;', 'const icon = n => `<svg aria-hidden="true"><use href="#i-${esc(n)}"/></svg>`;', "icon escaped (OG-D86)")
 h = once(h, "const G = [[", "const G = [...TREE_TERMS, [", "glossary")
 h = once(h, "const DEFECTS = [[", (TOOLS / "tree-defects.js").read_text() + "const DEFECTS = [...TREE_DEFECTS, [", "defects")  # D-OG7: must precede DEFECTS (temporal dead zone)
 h = once(h, '$("#relList").innerHTML = `<li><b>0.2.2</b>', '$("#relList").innerHTML = `<li><b>0.3.0</b>, 22 November 2026: who answers for each body. Accountability, money and ownership from the Estimates and Accounts Orders (UK and Northern Ireland), the Whole of Government Accounts order and annex, ONS, the Public Bodies Directory, Companies House controllers, GLEIF and HM Treasury\'s PFI register, every link traced to a fingerprinted source; trading funds, public corporations and PPPs; the register becomes the single source for any app that reuses it.</li><li><b>0.2.2</b>', "release")
