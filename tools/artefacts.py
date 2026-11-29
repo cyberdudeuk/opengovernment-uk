@@ -57,6 +57,7 @@ REQS = {
     "OG-R47": ("Department and corporation trees grouped by purpose, activity and type of body, with large groups split again", "Must", "Done", ["N1", "N2"], ["C-CLASS", "C-CORP", "C-PORTAL"]),
     "OG-R48": ("Local government in England shown as it is and as planned under the English Devolution and Community Empowerment Act 2026: strategic authorities, reorganisation areas and their councils, and a timeline, every fact sourced", "Must", "Done", ["N1", "N2", "N5", "N7"], ["C-LG", "C-PORTAL"]),
     "OG-R50": ("One design system for every page: tokens in an open format, one shared stylesheet, self-hosted fonts, WCAG 2.2 AA contrast in light and dark, a published design system page, and a build that stops on any raw value", "Must", "Done", ["N6", "N7"], ["C-DESIGN", "C-PORTAL"]),
+    "OG-R51": ("Companies owned by councils and NHS trusts that ONS does not list, read from the Companies House register with their status and corporate owners (never individuals), grouped with the public corporations under their owners, and used to name an owner only where the official sources give none", "Must", "Done", ["N1", "N4", "N7"], ["C-CORP", "C-PORTAL"]),
     "OG-R49": ("ONS sponsor codes resolve only through the guide's own abbreviation list", "Must", "Done", ["N2", "N7"], ["C-BUILD"]),
     "OG-R37": ("Comparator adoptions: founding legislation, COFOG, movements, interests, parent history", "Should", "Planned", ["N1", "N4", "N5"], []),
 }

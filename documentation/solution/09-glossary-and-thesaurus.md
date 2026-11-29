@@ -18,6 +18,8 @@
 | Non-ministerial department | A department headed by officials, not ministers; terminal in chains | NMD |
 | PFI / PPP | Private finance initiative; public-private partnership | private finance |
 | Public corporation | A body controlled by government that sells goods or services at market prices | state-owned enterprise |
+| Council-owned company | A company one or more councils own or control (shared services, trading, housing, transport, regeneration, energy); many are not on the ONS list, so the register reads them from Companies House | local authority trading company; LATCo; Teckal company; arm's-length management organisation (ALMO, for housing) |
+| NHS-owned company | A company an NHS trust owns, usually for estates, facilities or procurement | NHS subsidiary company; subco; wholly owned subsidiary |
 | Safe-fail matching | Joining names only on exact evidence, leaving gaps rather than guessing | conservative matching |
 | Trading fund | A body allowed to fund its operations from its own revenue under the Government Trading Funds Act 1973 | — |
 | Crown Dependency | The Isle of Man, Jersey and Guernsey (with Alderney and Sark). They are not part of the UK and make their own laws; the UK is responsible for their defence and international relations, and the Ministry of Justice manages the relationship. | Crown dependency; Isle of Man, Jersey, Guernsey |
