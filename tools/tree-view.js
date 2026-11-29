@@ -55,6 +55,7 @@ const nchip = k => `<span class="nchip" title="${esc(NATNAME[k] || k)}">${nsw(k)
 const natHTML = id => { const n = natOf(id); if (!n.length) return ""; const home = n.filter(k => ["EN","SC","WA","NI"].includes(k));
   const multi = home.length > 1 || n.includes("UK"); return `${multi ? `<span class="nmulti" title="Performs functions for more than one nation">serves ${n.includes("UK") ? "the whole UK" : home.length + " nations"}</span>` : ""}${n.map(nchip).join("")}`; };
 function chainHTML(id){
+  if (!Object.prototype.hasOwnProperty.call(BY, id)) return `<p class="muted">No accountability data for this record.</p>`;
   const r = BY[id], c = CHAIN(id); if (!r || !c) return `<p class="muted">No accountability data for this record.</p>`;
   const steps = [`<div class="step start"><span class="dot">${icon("tree")}</span><div><b>${orgLink(id)}</b>${natHTML(id)}<span class="rel">${esc(r.fam)} · ${esc(r.kind)}</span></div></div>`];
   c.path.forEach(e => steps.push(`<div class="step"><span class="dot">${icon(RELICON[e.rel] || "link")}</span><div><span class="rel">${esc(RELNAME[e.rel] || e.rel)}</span><b>${orgLink(e.p)}</b>${stepEvidence(e)}</div></div>`));
@@ -66,6 +67,7 @@ function chainHTML(id){
   return `<div class="chain">${steps.join("")}</div>${agree}${cf}`;
 }
 function factsHTML(id){
+  if (!Object.prototype.hasOwnProperty.call(BY, id)) return "";
   const m = ACC.m[id], w = ACC.w[id], wo = ACC.wo[id], out = [];
   if (m) out.push(`<dt>Government funding (${esc(m[0])})</dt><dd class="mny">${money(m[1])} <span class="muted">of which other income ${money(m[2])}</span></dd><dt>Total managed expenditure</dt><dd class="mny">${money(m[3])}</dd>${m[4] ? `<dt>Classification</dt><dd>${esc(m[4])}</dd>` : ""}${m[6] ? `<dt>Ombudsman</dt><dd>${esc(m[6])}</dd>` : ""}`);
   if (wo) out.push(`<dt>${termHTML("Whole of Government Accounts", "WGA designation")} 2026</dt><dd>${esc(wo)}</dd>`);
@@ -92,6 +94,7 @@ function factsHTML(id){
   return out.length ? `<dl class="kv" style="margin-top:12px">${out.join("")}</dl>` : "";
 }
 function linksTable(id){
+  if (!Object.prototype.hasOwnProperty.call(BY, id)) return "";
   const up = (ECHILD[id] || []).map(i => ACCE[i]), down = (EPARENT[id] || []).map(i => ACCE[i]);
   const row = (e, other) => `<tr><td>${esc(RELNAME[e.rel] || e.rel)}</td><td>${orgLink(other)}</td><td><a href="${esc(SRC(e.src).url)}" rel="noopener" target="_blank">${esc(SRC(e.src).name.split(":")[0])}</a></td><td>${esc(e.ref)}</td></tr>`;
   const answersFor = Object.keys(ACC.ch).filter(k => ACC.ch[k][1] === id && k !== id).length;
@@ -166,7 +169,7 @@ function whoAnswers(){
   const ids = Object.keys(ACC.ch), traced = ids.filter(k => !/^not established/.test(ACC.ans[ACC.ch[k][2]]));
   const linked = ids.filter(k => ACC.ch[k][0].length);
   const st = [[ids.length, "open bodies with a chain"], [traced.length, "reach an elected body"], [ACCE.length, "links, each with its source"], [Object.keys(ACC.src).length, "authoritative sources"], [ACC.ppp.length, "PFI and PF2 contracts"], [ACC.un.length, "names left for a person"]];
-  $("#tStats").innerHTML = st.map((x, i) => `<div class="stat ${["navy","sea","gold","navy","red","gold"][i]}"><b data-n="${x[0]}">0</b><span>${esc(x[1])}</span></div>`).join(""); $$("#tStats b").forEach(b => countUp(b, +b.dataset.n));
+  $("#tStats").innerHTML = st.map((x, i) => `<div class="stat ${["navy","sea","gold","navy","red","gold"][i]}"><b data-n="${esc(x[0])}">0</b><span>${esc(x[1])}</span></div>`).join(""); $$("#tStats b").forEach(b => countUp(b, +b.dataset.n));
   const pct = n => (n / ids.length * 100).toFixed(0) + "%";
   const pwTot = Object.values(ACC.pw).reduce((a, b) => a + b, 0) + ACC.ppp.reduce((a, p) => a + (p[11] || 0), 0);
   $("#tLimits").innerHTML = `<h3>What this can and can't tell you</h3><ul>
@@ -176,7 +179,7 @@ function whoAnswers(){
    <li><b>Disagreement is settled openly.</b> Where sources name different parents, each case is checked against the published order of sources and against the other sources. ${fmt(ACC.cfr)} cases are settled that way; ${fmt(ACC.cf.length)} still need a person to decide and are listed.</li>
    <li><b>No personal data.</b> ${fmt(pwTot)} natural persons who own or control a company or a PFI project company are counted and never named.</li></ul>`;
   // trace
-  const show = id => { $("#tChain").innerHTML = `<div class="card" style="background:var(--paper-2)">${chainHTML(id)}${factsHTML(id)}<p style="margin-top:10px"><a class="btn ghost small" href="#${toHash(id)}">${icon("tree")}Open the full profile</a></p></div>`; };
+  const show = id => { if (!Object.prototype.hasOwnProperty.call(BY, id)) return; $("#tChain").innerHTML = `<div class="card" style="background:var(--paper-2)">${chainHTML(id)}${factsHTML(id)}<p style="margin-top:10px"><a class="btn ghost small" href="#${toHash(id)}">${icon("tree")}Open the full profile</a></p></div>`; };
   const hits = q => { const rs = q.length < 2 ? [] : searchRecords(q, 30).filter(r => ACC.ch[r.id]).slice(0, 9); $("#tHits").innerHTML = rs.map(r => `<button class="tile" type="button" data-tid="${esc(r.id)}">${icon("tree")}<b>${esc(r.name)}</b><span>${esc(r.kind)}</span></button>`).join(""); };
   $("#tQ").addEventListener("input", e => hits(e.target.value.trim()));
   $("#tHits").addEventListener("click", e => { const b = e.target.closest("[data-tid]"); if (b) show(b.dataset.tid); });
@@ -246,7 +249,7 @@ function whoAnswers(){
       return `<article class="cptree" style="--c:var(--n${(natOf(t.id).length === 1 && natOf(t.id)[0]) || "GB"})">${up}${gone}<ul class="otree">${nodeH(t, 0)}</ul></article>`; };
     const match = (t, q, k) => { const walk = n => (!q || n.name.toLowerCase().includes(q)) && (!k || n.kind === k || n.also === k) || (n.children || []).some(walk); return walk(t); };
     const levels = Object.keys(LV).filter(l => C.groups[l]);
-    $("#cpTabs").innerHTML = levels.map((l, i) => { const n = Object.values(C.groups[l]).flat().reduce((a, j) => a + C.trees[j].members, 0); return `<button class="tab" role="tab" id="cpt-${l}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}" data-lv="${l}">${l === "uk" ? nsw("UK") : l.length === 2 ? nsw(l) : ""}${esc(LV[l])} <span class="muted">${fmt(n)}</span></button>`; }).join("");
+    $("#cpTabs").innerHTML = levels.map((l, i) => { const n = Object.values(C.groups[l]).flat().reduce((a, j) => a + C.trees[j].members, 0); return `<button class="tab" role="tab" id="cpt-${esc(l)}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}" data-lv="${esc(l)}">${l === "uk" ? nsw("UK") : l.length === 2 ? nsw(l) : ""}${esc(LV[l])} <span class="muted">${fmt(n)}</span></button>`; }).join("");
     let lv = levels[0];
     const draw = () => { const q = $("#cpQ").value.trim().toLowerCase(), k = $("#cpKind").value, by = $("#cpBy").value; let shown = 0;
       const html = Object.entries(C.groups[lv] || {}).map(([owner, idx]) => { const ts = idx.map(i => C.trees[i]).filter(t => match(t, q, k)); if (!ts.length) return ""; shown += ts.length;
@@ -297,7 +300,7 @@ const LGTIER = Object.fromEntries(LG.act.tiers.map(t => [t.key, t]));
 function localGov(){
   const c = LG.meta.counts, A = LG.reorganisation.areas, ST = LG.reorganisation.statuses;
   $("#lgLede").innerHTML = `The ${termHTML("English Devolution Act", "English Devolution and Community Empowerment Act 2026")} became law on ${esc(lgDate(LG.act.royal_assent.value))} (${lgSrc(LG.act.royal_assent.src)}). It groups councils into ${termHTML("strategic authority", "strategic authorities")} with set powers, and it sits alongside ${termHTML("local government reorganisation")}, which replaces county and district councils with single ${termHTML("unitary council", "unitary councils")}. Checked against the government's own announcements on ${esc(lgDate(LG.meta.as_of))}.`;
-  $("#lgStats").innerHTML = [[c.sa_current, "strategic authorities now"], [c.sa_planned, "more planned"], [c.areas, "areas being reorganised"], [c.councils_in_areas, "councils in those areas"], [c.by_status["minded-to"] || 0, "areas with a 'minded to' decision"]].map((x, i) => `<div class="stat ${["sea","gold","navy","red","sea"][i]}"><b data-n="${x[0]}">0</b><span>${esc(x[1])}</span></div>`).join(""); $$("#lgStats b").forEach(b => countUp(b, +b.dataset.n));
+  $("#lgStats").innerHTML = [[c.sa_current, "strategic authorities now"], [c.sa_planned, "more planned"], [c.areas, "areas being reorganised"], [c.councils_in_areas, "councils in those areas"], [c.by_status["minded-to"] || 0, "areas with a 'minded to' decision"]].map((x, i) => `<div class="stat ${["sea","gold","navy","red","sea"][i]}"><b data-n="${esc(x[0])}">0</b><span>${esc(x[1])}</span></div>`).join(""); $$("#lgStats b").forEach(b => countUp(b, +b.dataset.n));
   // strategic authorities, by tier
   const tierCol = t => { const xs = LG.strategic_authorities.filter(s => s.tier === t.key).sort((a, b) => (a.status > b.status) - (a.status < b.status) || a.name.localeCompare(b.name));
     return `<section class="lgtier" aria-labelledby="lgt-${t.key}"><h3 id="lgt-${t.key}">${esc(t.label)} <span class="muted">· ${fmt(xs.length)}</span></h3><p class="muted">${esc(t.plain)}</p><p class="law">${icon("scale")} ${esc(t.law)} ${lgSrc(t.src)}</p>
@@ -316,7 +319,7 @@ function localGov(){
   const P3 = `<h3 class="lgh">What a strategic authority can work on ${lgSrc(LG.act.competences.src)}</h3><ul class="lgchips">${LG.act.competences.value.map(v => `<li>${esc(v)}</li>`).join("")}</ul>
     <h3 class="lgh">What else changes</h3><ul class="lgchanges">${LG.act.changes.map(x => `<li>${esc(x.now)} <span class="src">${lgSrc(x.src)}</span></li>`).join("")}</ul>`;
   // timeline
-  const P4 = `<ol class="lgtl">${LG.timeline.map(t => `<li class="${t.when}"><span class="d">${esc(lgDate(t.date))}</span><span class="w">${esc(t.what)}${t.when === "planned" ? ' <span class="lgst planned">Planned</span>' : ""}</span><span class="src">${lgSrc(t.src)}</span></li>`).join("")}</ol>`;
+  const P4 = `<ol class="lgtl">${LG.timeline.map(t => `<li class="${esc(t.when)}"><span class="d">${esc(lgDate(t.date))}</span><span class="w">${esc(t.what)}${t.when === "planned" ? ' <span class="lgst planned">Planned</span>' : ""}</span><span class="src">${lgSrc(t.src)}</span></li>`).join("")}</ol>`;
   const T = [["Strategic authorities", P1], ["Councils being reorganised", P2], ["What the Act changes", P3], ["Timeline", P4]];
   $("#lgTabs").innerHTML = T.map((t, i) => `<button class="tab" role="tab" id="lgtab-${i}" aria-controls="lgp-${i}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">${esc(t[0])}</button>`).join("");
   $("#lgPanels").innerHTML = T.map((t, i) => `<div class="tabpanel" role="tabpanel" id="lgp-${i}" aria-labelledby="lgtab-${i}" ${i ? "hidden" : ""}>${t[1]}</div>`).join(""); tabs($("#lgTabs"));
@@ -335,7 +338,7 @@ function figures(){
     [V.ids.length, "kinds of identifier held", "navy", (V.ids[0] ? pct(V.ids[0][1], N) + " have a " + (IDL[V.ids[0][0]] || V.ids[0][0]) : "")], [V.territories.bodies, "Crown Dependency and Overseas Territory bodies", "gold", `in ${V.territories.jurisdictions} jurisdictions, ${V.territories.constitutional} from founding orders`],
     [V.intl.bodies, "international bodies with a named UK lead", "sea", `${V.intl.leads} UK bodies lead; ${V.intl.to_confirm} groups still to confirm`], [V.corp.trees, "trading fund and public corporation trees", "navy", V.corp.by_kind.map(([k, n]) => `${n} ${(((ACC.corp || {}).meta || {}).kinds || {})[k] ? ACC.corp.meta.kinds[k][0].toLowerCase() : k}`).slice(0, 2).join(", ")],
     [V.recon.names + V.recon.chains, "disagreements decided from evidence", "gold", `${V.recon.names} name matches and ${V.recon.chains} chains; ${V.recon.left} left for a person`], [V.bods.statements, "BODS 0.4 statements published", "red", V.bods.by_type.map(([k, n]) => `${fmt(n)} ${k}`).join(", ")]];
-  $("#figStats").innerHTML = tiles.map(x => `<div class="stat ${x[2]}"><b data-n="${x[0]}">0</b><span>${esc(x[1])}</span><small class="muted">${esc(x[3])}</small></div>`).join("");
+  $("#figStats").innerHTML = tiles.map(x => `<div class="stat ${esc(x[2])}"><b data-n="${esc(x[0])}">0</b><span>${esc(x[1])}</span><small class="muted">${esc(x[3])}</small></div>`).join("");
   $$("#figStats b").forEach(b => countUp(b, +b.dataset.n));
   const panels = [["By type of body", V.type, "navy"], ["By purpose (what it is for)", V.purpose, "sea"], ["By activity (what it does)", V.activity, "gold"], ["By where it works", V.reach, "red"],
     ["By nation or territory", V.nation.map(([k, n]) => [NL[k] || k, n]), "navy"], ["Identifiers held (share of bodies)", V.ids.map(([k, n]) => [`${IDL[k] || k} (${pct(n, N)})`, n]), "sea"],
