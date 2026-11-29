@@ -2,11 +2,11 @@ jsonschema==4.26.0
 referencing==0.37.0
 odfpy==1.4.1
 openpyxl==3.1.5
-pandas==3.0.5
+pandas==3.1.1
 python-barcode==0.16.1
 qrcode==8.2
-ruff==0.16.9
+ruff==0.17.6
 rdflib==7.6.0
 libcovebods==0.16.0
 reuse==6.3.0
-playwright==1.63.0
+playwright==1.65.2
