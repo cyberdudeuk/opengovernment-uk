@@ -9,6 +9,7 @@ that hold them.
 Domains (defence, trade, justice and so on) are worked out from titles and types, so a few may be wrong.
 Writes data/relations.json. --negative proves the checks fail when they should."""
 import collections, copy, json, pathlib, re, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]; EV = ROOT / "sources/evidence"
 DOMAINS = [("defence", "Defence and security", r"defen[cs]e|military|armed forces|nato|aukus|five eyes|security|classified|intelligence|armament|occar|\barmy\b|\bnavy\b|air force|weapon|missile|nuclear suppliers|wassenaar|australia group|non-proliferation"),
@@ -37,7 +38,7 @@ def norm(s): return re.sub(r"[^a-z0-9]+", " ", re.sub(r"\(.*?\)", "", s.lower())
 def build():
     G = json.loads((EV / "govuk-agreements.json").read_text()); W = json.loads((EV / "wikidata-memberships.json").read_text())
     I = json.loads((ROOT / "data/international.json").read_text())  # noqa: E741
-    D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources/opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    D = spine.load()
     slug = {r[10]["govuk_slug"]: r[0] for r in D["r"] if r[10].get("govuk_slug")}
     names = [r[1] for r in D["r"] if PERSON.search(r[1])]  # bodies named after people, e.g. Sir John Soane's Museum
     named = lambda t: bool(PERSON.search(t)) and not any(n in t for n in names)  # roles only: drop titles naming a person

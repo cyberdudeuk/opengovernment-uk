@@ -3,6 +3,7 @@ government companies and ONS lists). Only its non-personal columns were read; th
 (sources/evidence/pb-nov2020-nonpersonal.tsv is gitignored); its SHA-256 is recorded so the copy can be verified.
 Each 2020 entry is matched to a register record by exact cleaned name only (safe-fail). Writes data/historical-2020.json."""
 import collections, csv, hashlib, html, json, pathlib, re, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]; SRC = ROOT / "sources" / "evidence" / "pb-nov2020-nonpersonal.tsv"
 EXPECTED_SHA = "4a4f00bebf4c1b0305fb202b15746bb5584d297311ff7d67731d1fe4fb2b2c42"  # computed in the browser at source
@@ -17,7 +18,7 @@ def build():
     if sha != EXPECTED_SHA: sys.exit(f"pb-2020 fingerprint mismatch: {sha}")  # fail closed
     rows = list(csv.reader(raw.decode("utf-8").splitlines(), delimiter="\t")); head, rows = rows[0], rows[1:]
     if any(PERSONAL.search(h) for h in head): sys.exit(f"personal column present: {head}")
-    D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources/opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    D = spine.load()
     idx = collections.defaultdict(list)
     for r in D["r"]: idx[clean(r[1])].append(r)
     matched, unmatched = [], []

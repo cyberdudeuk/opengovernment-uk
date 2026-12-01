@@ -15,6 +15,7 @@ stale or inferred (OG-D25: Velindre NHS Trust stated as England; Planning Inspec
  9 companies   - registered in Scotland or Northern Ireland (Companies House number prefix)
 Nothing is inferred from a body's name alone. Writes data/nation-evidence.json."""
 import collections, csv, html, json, pathlib, re, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 import openpyxl
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]; SRC = ROOT / "sources"; EV = SRC / "evidence"
@@ -38,7 +39,7 @@ def council_key(name):
     return COUNCIL.sub("", COUNCIL.sub("", s)).strip()
 
 def load():
-    D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (SRC / "opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    D = spine.load()
     chains = json.loads((ROOT / "data/tree.json").read_text())["chains"]
     return D, chains
 

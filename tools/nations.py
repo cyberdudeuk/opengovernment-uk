@@ -3,6 +3,7 @@ branch of the state (legislature, executive, judiciary) and tier.
 Nation comes from the register's own stated code, else from where the accountability chain ends
 (a devolved legislature). Nothing is inferred from names. Writes data/nations.json and docs/nations.html."""
 import collections, json, pathlib, re, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 NATIONS = {"EN": "England", "SC": "Scotland", "WA": "Wales", "NI": "Northern Ireland",
@@ -65,7 +66,7 @@ def nations_of(code: str, answerable: str) -> tuple[list[str], str]:
     return [], ""
 
 def load():
-    D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources/opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    D = spine.load()
     chains = json.loads((ROOT / "data/tree.json").read_text())["chains"]
     ev = json.loads((ROOT / "data/nation-evidence.json").read_text())["bodies"]  # tools/nation_evidence.py
     return D, chains, ev

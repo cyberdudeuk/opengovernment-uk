@@ -8,6 +8,7 @@ joins them to the register:
 Fails closed if the ONS lookup's fingerprint changes, a fact has no source, a status is unknown, or a two-tier county
 in the ONS lookup is not in exactly one area. Writes data/local-government.json. --negative proves the checks bite."""
 import collections, copy, hashlib, json, pathlib, re, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]; EV = ROOT / "sources/evidence"
 LOOKUP_SHA = "af375fc83aa779e61d5957184798c00671362e892fd9c236143de80b7dfbb249"
@@ -21,7 +22,7 @@ def load():
     cty = [f["attributes"] for f in json.loads(raw)["features"]]
     lad = {f["attributes"]["LAD24NM"]: f["attributes"]["LAD24CD"] for f in json.loads((EV / "ons-lad-dec-2024-uk.json").read_text())["features"]}
     facts = json.loads((EV / "local-government-2026.json").read_text())
-    D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources/opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    D = spine.load()
     return cty, lad, facts, D
 
 

@@ -18,6 +18,7 @@ same state (Swaziland, Zaire) are placed on today's country and marked; states t
   python tools/cooperation.py --negative   prove the checks fail when they should
 """
 import collections, hashlib, html, html.parser, json, pathlib, re, subprocess, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 EV = ROOT / "sources/evidence"
@@ -131,7 +132,7 @@ def build():
         return n.replace("Congo Congo", "Congo").replace("of the Congo", "of the Congo")
     countries = {c: {"display": display(c, v), "names": sorted(v["names"]), "commonwealth": v["cw"], "trade": v["trade"], "tax": v["tax"], "former_names": sorted(v["former"]),
                      "treaties": dict(v["treaties"]), "treaty_total": sum(v["treaties"].values())} for c, v in sorted(C.items())}
-    reg = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources/opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    reg = spine.load()
     cw_bodies = sorted([[r[0], r[1]] for r in reg["r"] if r[4] and re.search(r"\bCommonwealth\b", r[1]) and not re.search(r"Foreign, Commonwealth", r[1])], key=lambda x: x[1])
     return {"read": S["read"], "sources": S["urls"], "kinds": [[k, label] for k, label, _ in KINDS] + [["other", "Other or not worked out"]],
             "treaty_kind": kinds, "countries": countries, "uk_territories": dict(uk_terr), "former_states": gone_l,

@@ -151,7 +151,7 @@ One FollowTheMoney entity per line. Meanings are FollowTheMoney's own labels, re
 | Company | `classification` | Classification as provided by the data source or inferred based on other provided data; prefer `sector` if relevant | 58 |
 | Company | `country` | An association between the entity and a country that is not covered by a more specific property (e.g. `jurisdiction`, `birthCountry`, `mainCountry`) | 59 |
 | Company | `dissolutionDate` | The date the legal entity was dissolved, if applicable | 1 |
-| Company | `incorporationDate` | The date the legal entity was incorporated | 30 |
+| Company | `incorporationDate` | The date the legal entity was incorporated | 8 |
 | Company | `leiCode` | Legal Entity Identifier | 51 |
 | Company | `name` | The primary name of the entity | 59 |
 | Company | `publisher` | Publishing source | 59 |
@@ -197,7 +197,7 @@ One FollowTheMoney entity per line. Meanings are FollowTheMoney's own labels, re
 | PublicBody | `classification` | Classification as provided by the data source or inferred based on other provided data; prefer `sector` if relevant | 2766 |
 | PublicBody | `country` | An association between the entity and a country that is not covered by a more specific property (e.g. `jurisdiction`, `birthCountry`, `mainCountry`) | 3418 |
 | PublicBody | `dissolutionDate` | The date the legal entity was dissolved, if applicable | 227 |
-| PublicBody | `incorporationDate` | The date the legal entity was incorporated | 830 |
+| PublicBody | `incorporationDate` | The date the legal entity was incorporated | 314 |
 | PublicBody | `leiCode` | Legal Entity Identifier | 255 |
 | PublicBody | `name` | The primary name of the entity | 3418 |
 | PublicBody | `publisher` | Publishing source | 3418 |

@@ -6,6 +6,7 @@
 Sectors (fintech, medtech, regtech, govtech and so on) are worked out from titles and descriptions, so a few may be
 wrong. Writes data/funding.json. --negative proves the checks fail when they should."""
 import collections, copy, json, pathlib, re, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import design  # noqa: E402
@@ -43,7 +44,7 @@ def norm(s): return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", re.sub(r"^the
 
 
 def build():
-    D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources/opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    D = spine.load()
     SA = json.loads((ROOT / "data/same-as.json").read_text())["groups"]; canon = {m: c for c, g in SA.items() for m in g["members"]}
     R = {r[0]: r for r in D["r"]}; slug = {r[10]["govuk_slug"]: canon.get(r[0], r[0]) for r in D["r"] if r[10].get("govuk_slug")}
     byname = collections.defaultdict(set)

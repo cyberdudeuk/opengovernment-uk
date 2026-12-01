@@ -13,6 +13,7 @@ Every edge carries its source, the row or part it came from, and how its two end
 silently: anything that cannot be matched to a register record goes to the unresolved queue, never guessed.
 Personal names are never reproduced (natural persons with significant control are counted, not named)."""
 import collections, datetime, hashlib, json, pathlib, re, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 import openpyxl
 import pandas as pd
 
@@ -21,7 +22,7 @@ S, OUT = ROOT / "sources", ROOT / "data"; OUT.mkdir(exist_ok=True)
 MAN = json.loads((S / "manifest.json").read_text())
 
 # ---------- base register (identity spine) ----------
-base = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (S / MAN["base"]["file"]).read_text(), re.S).group(1))
+base = spine.load()
 FAMS = base["fam"]
 R = {}
 for r in base["r"]:

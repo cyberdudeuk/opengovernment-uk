@@ -6,7 +6,8 @@
   world     the UK in the world: domain, then each membership, then the UK body that leads it.
 Writes docs/orgchart.html (shared shell) with the data inline. Same-as duplicates are shown once.
 --negative proves the checks fail when they should."""
-import collections, copy, json, pathlib, re, sys
+import collections, copy, json, pathlib, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import design  # noqa: E402
@@ -20,7 +21,7 @@ BRANCH = {"legislature": "Law-makers", "executive": "Government and public bodie
 
 
 def load():
-    D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources/opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    D = spine.load()
     T = json.loads((ROOT / "data/tree.json").read_text()); CL = json.loads((ROOT / "data/classification.json").read_text())
     SA = json.loads((ROOT / "data/same-as.json").read_text())["groups"]; N = json.loads((ROOT / "data/nations.json").read_text())
     REL = json.loads((ROOT / "data/relations.json").read_text()); NAT = json.loads((ROOT / "data/body-nations.json").read_text())

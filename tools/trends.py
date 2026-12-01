@@ -9,6 +9,7 @@ Evidence rules (see documentation/trends-and-futures-2030.md):
 - real terms use HM Treasury's GDP deflator (October 2026 Budget), 2025-26 prices
 Run: python tools/trends.py <folder with the downloaded editions>   (fetch list in EDITIONS; files are OGL v3.0)"""
 import csv, io, json, pathlib, re, sys, urllib.request
+import spine  # the register spine with its source-backed corrections (OG-D86)
 import openpyxl
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -162,7 +163,7 @@ if __name__ == "__main__":
             series[b]["like_for_like"] = {"from": a, "bodies": len(keep), "real_change": round(rb / ra - 1, 4), "set_aside": odd, "entered": len(set(fb) - set(fa)), "left": len(set(fa) - set(fb))}
     (ROOT / "data" / "public-bodies-trends.json").write_text(json.dumps({"editions": series, "deflator_source": DEFLATOR[1], "deflator": {k: v for k, v in D.items() if k >= "2010-11"}}, indent=1))
     # ---- November 2020 baseline v today's register ----
-    base = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources" / "opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    base = spine.load()
     REG = {r[0]: r for r in base["r"]}
     def norm(s): s = (s or "").lower().replace("’", "'").replace("&", " and "); s = re.sub(r"[.,'`\"()]", "", s); s = re.sub(r"[-/]", " ", s); s = re.sub(r"^(the|board of trustees of the|trustees of the) ", "", s); return re.sub(r"\s+", " ", s).strip()
     IDX = {}

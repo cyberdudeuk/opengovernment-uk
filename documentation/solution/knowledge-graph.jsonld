@@ -628,8 +628,8 @@
   {
    "@id": "https://cyberdudeuk.github.io/opengovernment-uk/trace#C-REG",
    "@type": "Component",
-   "name": "Register spine (0.2.2)",
-   "path": "sources/opengovernment-uk-0.2.2.html",
+   "name": "Register spine (0.2.2, corrected through tools/spine.py)",
+   "path": "tools/spine.py",
    "provenBy": [
     "https://cyberdudeuk.github.io/opengovernment-uk/trace#CHK-known_answers"
    ],

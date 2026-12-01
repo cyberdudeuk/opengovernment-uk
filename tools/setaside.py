@@ -20,6 +20,7 @@ own are joined by tools/sameas.py (rule S5).
   python tools/setaside.py --negative  prove the checks fail when they should
 """
 import collections, html, json, pathlib, re, subprocess, sys, unicodedata
+import spine  # the register spine with its source-backed corrections (OG-D86)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 EV = ROOT / "sources/evidence"
@@ -51,7 +52,7 @@ def letters(n):
 
 
 def load():
-    D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources/opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    D = spine.load()
     ev = json.loads((ROOT / "data/nation-evidence.json").read_text())["bodies"]
     bn = json.loads((ROOT / "data/body-nations.json").read_text())
     Q = collections.defaultdict(set)
@@ -117,7 +118,7 @@ def check(out):
 def same_as_guard(sa=None):
     """Widened check: across the whole register, no same-as group may hold two names that state different nations."""
     sa = sa if sa is not None else json.loads((ROOT / "data/same-as.json").read_text())["groups"]
-    D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources/opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    D = spine.load()
     nm = {r[0]: r[1] for r in D["r"]}
     bad = []
     for c, g in sa.items():

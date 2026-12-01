@@ -2,10 +2,11 @@
 Run: python3 tools/check.py          -> checks the built data
      python3 tools/check.py --negative -> proves each check fails on a deliberate break"""
 import copy, hashlib, json, pathlib, re, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 S = ROOT / "sources"
-BASE = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (S / "opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+BASE = spine.load()
 REG = {r[0]: r for r in BASE["r"]}
 NAME = {k: r[1] for k, r in REG.items()}
 PERSON = re.compile(r"^(?:mr|mrs|ms|miss|dr|sir|dame|lady|professor|prof)\b|^lord\s+(?!chancellor|advocate|president|privy|high|lieutenant|chief)", re.I)  # D-OG4: offices such as "Lord Chancellor" are not persons
@@ -129,6 +130,26 @@ def c_ana_fold(T):
     return bad
 CHECKS.append(c_ana_fold)
 
+AMEND = json.loads((S / "evidence" / "register-amendments.json").read_text())
+def c_closed_parents(T):
+    """OG-D89: every open record under a closed parent is acknowledged with what the sources say (a new case, or a stale acknowledgement, stops the build)"""
+    D = T.get("_spine") or BASE
+    ack = {(a["id"], a["parent"]) for a in AMEND["closed_parents"]["acknowledged"]}
+    return sorted(set(spine.closed_parents(D)) ^ ack)
+CHECKS.append(c_closed_parents)
+def c_spine_known(T):
+    """OG-D86 to OG-D88: known answers for the spine's corrections (BIST's start and both predecessors; an ONS-only record carries no start date; UKSBS is an executive NDPB)"""
+    rec = {r[0]: r for r in (T.get("_spine") or BASE)["r"]}
+    bist, dls, sbs = rec["government-organisation:D1480"], rec["ons-name:diamond-light-source-limited"], rec["government-organisation:OT1391"]
+    bad = []
+    if bist[7] != "2026-07-21": bad.append("BIST start " + str(bist[7]))
+    if set(bist[15]) != {"government-organisation:D1381", "government-organisation:D1382"}: bad.append("BIST predecessors " + str(bist[15]))
+    if dls[7] or (dls[20] or {}).get("ons_from") != "2002-02-01": bad.append("Diamond Light Source dates " + str(dls[7]))
+    if sbs[3] != "Executive non-departmental public body": bad.append("UKSBS type " + sbs[3])
+    if any(r[7] for r in rec.values() if r[0].startswith("ons-name:")): bad.append("an ONS-only record still has a start date")
+    return bad
+CHECKS.append(c_spine_known)
+
 def breakers(T):
     """One deliberate break per check. Each must make exactly its check fail."""
     k0 = next(iter(T["chains"])); e0 = T["edges"][0]
@@ -151,6 +172,8 @@ def breakers(T):
         "c_digest": b(lambda t: t["conflicts"].append({"id": k0, "views": []})),
         "c_ons_codes": b(lambda t: next(e for e in t["edges"] if e["pt"] == "SE").update(how="body: name, cleaned; sponsor: name, cleaned")),
         "c_ana_fold": b(lambda t: t.update(ana_fold={"entries": ANA_FOLD["entries"] + [{"id": "X", "kind": "body", "name": "Invented Body", "status": "to-read", "sources": [{"url": "https://example.org/"}], "origin": {"fold_row": "D073"}}, {"id": "Y", "kind": "body", "name": "Unread Body", "status": "confirmed", "sources": [], "origin": {"fold_row": "D073"}}]})),
+        "c_closed_parents": b(lambda t: t.update(_spine=(lambda d: (next(r for r in d["r"] if r[0] == "government-organisation:D1480")[6].append("government-organisation:D1382"), d)[1])(spine.load()))),
+        "c_spine_known": b(lambda t: t.update(_spine=spine.raw())),
         "c_conflicts_triangulated": b(lambda t: next(c for c in t["conflicts"] if c["status"] == "contested" or c.get("decided")).update(status="resolved", reason="decided from evidence: none", decided=[])),
     }
 

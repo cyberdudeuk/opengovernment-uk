@@ -8,13 +8,14 @@
   4. the body's GOV.UK organisation page, for bodies whose home on the web is GOV.UK.
 A folded duplicate (tools/sameas.py) shares its main record's website. Writes data/websites.json: id -> [url, source]."""
 import collections, json, pathlib, re, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]; EV = ROOT / "sources/evidence"
 SAFE = re.compile(r"^https?://[^\s\"'<>]+$")
 
 
 def build():
-    D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources/opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    D = spine.load()
     la = json.loads((EV / "la-websites.json").read_text())["websites"]
     wd = {q: u for q, u in json.loads((EV / "wikidata-websites-names.json").read_text())["website"]}
     bc = json.loads((EV / "wikidata-websites-by-code.json").read_text())

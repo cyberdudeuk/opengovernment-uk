@@ -1042,7 +1042,7 @@
    "purpose_basis": "its name and description",
    "activity": "fund",
    "activity_basis": "its name",
-   "btype": "central",
+   "btype": "ndpb",
    "reach": "unstated",
    "reach_label": "Not stated",
    "formed": "company"
@@ -6812,7 +6812,7 @@
    "purpose_basis": "its name and description",
    "activity": "research",
    "activity_basis": "its description",
-   "btype": "central",
+   "btype": "ndpb",
    "reach": "unstated",
    "reach_label": "Not stated",
    "formed": "company"

@@ -2,10 +2,11 @@
 Exact cleaned-name matching only (the build's own rule); anything else is reported unmatched, never guessed.
 First peer: FCDO's IATI Organisation Identifiers for UK government organisations (GB-GOV-n)."""
 import json, pathlib, re, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-BASE = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources" / "opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+BASE = spine.load()
 def norm(s): s = (s or "").lower().replace("’", "'").replace("&", " and "); s = re.sub(r"[.,'`\"()]", "", s); s = re.sub(r"[-/]", " ", s); return re.sub(r"\s+", " ", re.sub(r"^the ", "", s)).strip()
 IDX = {}
 for r in BASE["r"]:

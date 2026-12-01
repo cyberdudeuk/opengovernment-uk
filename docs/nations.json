@@ -36691,7 +36691,7 @@
       {
        "id": "government-organisation:OT1395",
        "name": "British Technology Investments Ltd",
-       "type": "Other",
+       "type": "Executive non-departmental public body",
        "basis": "answers to the UK Parliament; extent not stated",
        "why": "answers to the UK Parliament; extent not stated",
        "url": "",
@@ -36706,7 +36706,7 @@
        "rk": "Not stated",
        "fk": "company",
        "ak": "fund",
-       "tk": "central",
+       "tk": "ndpb",
        "also": []
       },
       {
@@ -46288,7 +46288,7 @@
       {
        "id": "government-organisation:OT1391",
        "name": "UK Shared Business Services Ltd",
-       "type": "Other",
+       "type": "Executive non-departmental public body",
        "basis": "answers to the UK Parliament; extent not stated",
        "why": "answers to the UK Parliament; extent not stated",
        "url": "",
@@ -46303,7 +46303,7 @@
        "rk": "Not stated",
        "fk": "company",
        "ak": "research",
-       "tk": "central",
+       "tk": "ndpb",
        "also": []
       },
       {
