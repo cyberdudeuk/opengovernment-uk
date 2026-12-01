@@ -63,7 +63,7 @@ REQS = {
 }
 # id: (name, path, checks, outputs)
 COMPONENTS = {
-    "C-REG": ("Register spine (0.2.2)", "sources/opengovernment-uk-0.2.2.html", ["CHK-known_answers"], ["docs/concordance.csv"]),
+    "C-REG": ("Register spine (0.2.2, corrected through tools/spine.py)", "tools/spine.py", ["CHK-known_answers"], ["docs/concordance.csv"]),
     "C-FETCH": ("Source fetcher and manifest", "tools/fetch.py", ["CHK-hashes"], ["sources/manifest.json"]),
     "C-BUILD": ("Accountability tree builder", "tools/build.py", ["CHK-provenance", "CHK-ends", "CHK-no_persons", "CHK-chain_shape", "CHK-coverage", "CHK-nmd_terminal", "CHK-unresolved_reason", "CHK-digest", "CHK-person_rule_offices", "CHK-ons_codes"], ["data/tree.json", "data/edges.csv", "data/accountable-owner.csv"]),
     "C-PORTAL": ("Portal page builder", "tools/patch_portal.py", ["CHK-footer", "CHK-req_ids", "CHK-self"], ["docs/index.html", "docs/accountability.json", "docs/ppp.csv"]),

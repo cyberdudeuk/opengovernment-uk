@@ -12,6 +12,7 @@ Never merged: two records with different values for the same strong identifier; 
 The canonical record is the one from the most authoritative family (GOV.UK, council, NHS, then ONS-only, then others).
 Writes data/same-as.json. --negative proves the checks fail when they should."""
 import collections, copy, json, pathlib, re, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 STRONG = ("lei", "companies_house", "wikidata", "gss", "charity_ew")
@@ -43,7 +44,7 @@ def acronym_strip(n):
 
 
 def build():
-    D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources/opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    D = spine.load()
     R = {r[0]: r for r in D["r"] if r[4]}
     parent = {k: k for k in R}
 

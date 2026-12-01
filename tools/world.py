@@ -9,7 +9,8 @@ One page, one tab bar, so nothing needs a long scroll; the chosen tab, country, 
   python tools/world.py             build and check
   python tools/world.py --negative  prove the checks fail when they should
 """
-import json, pathlib, re, sys
+import json, pathlib, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PAGE = (ROOT / "tools/world-page.html").read_text()
@@ -32,7 +33,7 @@ def rel_payload():
     p = ROOT / "data/relations.json"
     if not p.exists(): return None
     o = json.loads(p.read_text())
-    D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources/opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    D = spine.load()
     nm = {r[0]: r[1] for r in D["r"]}
     uk = lambda ids: [[i, nm.get(i, i)] for i in ids]
     cp = ROOT / "data/cooperation.json"; coop = json.loads(cp.read_text()) if cp.exists() else None
@@ -49,7 +50,7 @@ def build():
     rel = rel_payload()
     intl = json.loads((ROOT / "data/international.json").read_text())
     own = json.loads((ROOT / "data/intl-ownership.json").read_text())
-    D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources/opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    D = spine.load()
     nm = {r[0]: r[1] for r in D["r"]}
     leads = sorted({i for r in own["rows"] for i in r.get("uk_lead", [])})
     C = rel["coop"]["countries"]

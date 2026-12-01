@@ -35,6 +35,7 @@ The register's key is the owning register's own code as a CURIE, for example `go
 ```
 tools/fetch.py          read every source; write sources/manifest.json with SHA-256 of each file
 tools/build.py          join the sources into data/tree.json (exact cleaned names only; anything else goes to a queue)
+tools/spine.py          the register's records as every tool reads them: GOV.UK's own fields, the ONS date rule and evidenced amendments (sources/evidence/register-amendments.json); fails closed
 tools/check.py          13 checks; --negative proves each one fails on a deliberate break
 tools/patch_portal.py   build docs/index.html from the 0.2.2 page plus the accountability view
 tools/export_bods.py    emit and validate BODS 0.4 (schema vendored in vendor/bods-schema, commit e8cc3fd)
@@ -95,6 +96,7 @@ python tools/fetch.py --private && python tools/build.py   # full rebuild
 | International bodies (sources/evidence/international-bodies.json): re-check leads after any machinery-of-government change; confirm the 'still to confirm' list | after each change, at least yearly | 30 to 60 minutes |
 | Rules, guidance, treaties and agreements: re-run the GOV.UK, legislation.gov.uk and Wikidata reads (scripts in tools/, about 15 minutes of machine time), review the known answers | quarterly | 30 minutes |
 | Funding (Find a grant, GOV.UK schemes, 360Giving registry): re-read; grants open and close weekly | monthly, with the Refresh workflow | 20 minutes |
+| Register amendments (sources/evidence/register-amendments.json): when the build stops because a source now agrees, remove the amendment; check the closed-parent list after any machinery-of-government change | after each refresh | 10 to 20 minutes |
 | Feedback via the GitHub issue form | as it comes | minutes each |
 
 Nothing runs on a schedule: there are no paid services, no secrets and no tokens beyond the read-only one GitHub gives each workflow run.

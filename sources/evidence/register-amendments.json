@@ -1,0 +1,91 @@
+{
+  "about": "Corrections to the register's records that no automatic layer makes, each with the value it replaces, why, and a public source. Applied by tools/spine.py after GOV.UK's own fields and the ONS date rule. An amendment whose 'from' no longer matches stops the build, so when a source is fixed the amendment is reviewed and removed rather than left to override it. Only public sources are cited; internal departmental communications are never a source here. Read 1 December 2026.",
+  "amendments": [
+    {
+      "id": "government-organisation:D1480",
+      "field": "start",
+      "from": "2026-01-01",
+      "to": "2026-07-21",
+      "note": "Start date corrected from 1 January 2026 (a year-only date read as a full date) to 21 July 2026, when the machinery of government change was set out",
+      "why": "The spine held 2026-01-01, which is Wikidata's year-only inception (2026) written out as a full date. The department was formed when the Department for Business and Trade took on science and innovation and was renamed, set out on 21 July 2026.",
+      "evidence": [
+        {
+          "title": "National Audit Office, An overview of the Department for Business, Innovation, Science and Trade 2025-26 (November 2026): machinery of government change",
+          "url": "https://www.nao.org.uk/wp-content/uploads/2026/11/department-business-trade-do-2025-26.pdf"
+        }
+      ]
+    },
+    {
+      "id": "government-organisation:OT1391",
+      "field": "type",
+      "from": "Other",
+      "to": "Executive non-departmental public body",
+      "note": "Type corrected from Other to executive non-departmental public body, as its sponsor department and the Cabinet Office classify it",
+      "why": "GOV.UK lists UK Shared Business Services Ltd as 'Other'. Its sponsor's accounting officer system statement groups it with the executive NDPBs, and its sponsorship framework records that the Cabinet Office administratively classifies it as an NDPB.",
+      "evidence": [
+        {
+          "title": "DSIT accounting officer system statement 2026, figure 1 (executive NDPBs)",
+          "url": "https://www.gov.uk/government/publications/dsit-accounting-officer-system-statement-2026/dsit-accounting-officer-system-statement-2026"
+        },
+        {
+          "title": "UK Shared Business Services Ltd sponsorship framework document 2024, paragraphs 4.1 and 4.2 (deposited in Parliament, DEP2024-0674)",
+          "url": "https://data.parliament.uk/DepositedPapers/Files/DEP2024-0674/UKSBS_Sponsorship_Framework_Document_2024.pdf"
+        }
+      ]
+    },
+    {
+      "id": "government-organisation:OT1395",
+      "field": "type",
+      "from": "Other",
+      "to": "Executive non-departmental public body",
+      "note": "Type corrected from Other to executive non-departmental public body, as its sponsor department classifies it",
+      "why": "GOV.UK lists British Technology Investments Ltd as 'Other'. Its sponsor's accounting officer system statement groups it with the executive NDPBs.",
+      "evidence": [
+        {
+          "title": "DSIT accounting officer system statement 2026, figure 1 (executive NDPBs)",
+          "url": "https://www.gov.uk/government/publications/dsit-accounting-officer-system-statement-2026/dsit-accounting-officer-system-statement-2026"
+        }
+      ]
+    }
+  ],
+  "closed_parents": {
+    "about": "Open records whose parent, as GOV.UK records it, has closed. The register does not move a body to a new parent unless a public source names it; where the closed parent has exactly one successor, the accountability chain already follows it (tools/build.py, current()). Each is listed with what the sources say, so a new case stops the build (check D-OG20) instead of passing unnoticed.",
+    "acknowledged": [
+      {
+        "id": "government-organisation:OT1016",
+        "parent": "government-organisation:D30",
+        "why": "GOV.UK still names the Treasury Solicitor's Department as a parent, which closed on 1 April 2015. GOV.UK names one successor, the Government Legal Department; the accountability chain follows it (tools/build.py, current()), and the profile still shows the parent GOV.UK gives."
+      },
+      {
+        "id": "government-organisation:OT1088",
+        "parent": "government-organisation:D3",
+        "why": "GOV.UK still names the Department for Business, Innovation & Skills as a parent, which closed on 15 July 2016. GOV.UK names one successor, the Department for Business, Energy & Industrial Strategy; the accountability chain follows it (tools/build.py, current()), and the profile still shows the parent GOV.UK gives."
+      },
+      {
+        "id": "government-organisation:OT1121",
+        "parent": "government-organisation:OT1076",
+        "why": "GOV.UK still names Civil Service Resourcing as a parent, which closed on 1 September 2017. GOV.UK names one successor, the Government Recruitment Service; the accountability chain follows it (tools/build.py, current()), and the profile still shows the parent GOV.UK gives."
+      },
+      {
+        "id": "government-organisation:OT1272",
+        "parent": "government-organisation:OT1086",
+        "why": "GOV.UK still names the Stabilisation Unit as a parent, which closed on 1 September 2020. GOV.UK names one successor, the Foreign, Commonwealth & Development Office; the accountability chain follows it (tools/build.py, current()), and the profile still shows the parent GOV.UK gives."
+      },
+      {
+        "id": "government-organisation:OT1351",
+        "parent": "government-organisation:OT1321",
+        "why": "GOV.UK still names the Government Skills and Curriculum Unit as a parent, which closed on 3 June 2024. GOV.UK names one successor, Government Skills; the accountability chain follows it (tools/build.py, current()), and the profile still shows the parent GOV.UK gives."
+      },
+      {
+        "id": "government-organisation:OT1475",
+        "parent": "government-organisation:D1381",
+        "why": "GOV.UK still names the Department for Science, Innovation and Technology (closed 2 November 2026). GOV.UK names three successors (Cabinet Office; Department for Business, Innovation, Science and Trade; Department for Digital, Culture, Media and Sport) and no public source yet says which took the Government Cyber Profession, so the register does not choose."
+      },
+      {
+        "id": "government-organisation:OT433",
+        "parent": "government-organisation:EA87",
+        "why": "GOV.UK still names the Valuation Office Agency as a parent, which closed on 1 April 2026. GOV.UK names one successor, HM Revenue & Customs; the accountability chain follows it (tools/build.py, current()), and the profile still shows the parent GOV.UK gives."
+      }
+    ]
+  }
+}

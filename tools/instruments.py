@@ -6,6 +6,7 @@
              to the body's type and nation (sources/evidence/applicability-rules.json).
 Writes data/instruments.json. --negative proves the checks fail when they should."""
 import collections, copy, json, pathlib, re, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]; EV = ROOT / "sources/evidence"
 SAFE = re.compile(r"^https://(www\.)?(gov\.uk|legislation\.gov\.uk|gov\.scot|gov\.wales|finance-ni\.gov\.uk|assets\.publishing\.service\.gov\.uk)/")
@@ -13,7 +14,7 @@ FINDER = {"guidance": "https://www.gov.uk/search/guidance-and-regulation?organis
 
 
 def load():
-    D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources/opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    D = spine.load()
     return (D, json.loads((EV / "govuk-instruments.json").read_text())["orgs"], json.loads((EV / "legislation-titles.json").read_text())["bodies"],
             json.loads((EV / "applicability-rules.json").read_text()), json.loads((ROOT / "data/classification.json").read_text())["bodies"],
             json.loads((ROOT / "data/body-nations.json").read_text()), json.loads((ROOT / "data/same-as.json").read_text())["groups"])

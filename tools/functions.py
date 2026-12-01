@@ -9,6 +9,7 @@ Legal, Policy and Science and engineering are recognised cross-government functi
 Evidence: the body's own GOV.UK name, type and description (GOV.UK content API). Every flag records its basis; a body that
 no rule decides is left unflagged, never guessed. Advisory bodies advise government; they are not back office and are excluded."""
 import json, pathlib, re, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FUNCTIONS = {
@@ -62,7 +63,7 @@ def classify_function(body: dict) -> tuple[str | None, str | None, str]:
 if __name__ == "__main__":
     desc = json.loads(pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "sources" / "govuk-descriptions.json").read_text())
     orgs = {o["details"]["slug"]: o for o in json.loads((ROOT / "sources" / "govuk-organisations.json").read_text())}
-    base = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources" / "opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    base = spine.load()
     slug2id = {r[10].get("govuk_slug"): r[0] for r in base["r"] if r[10].get("govuk_slug")}
     out = []
     for slug, d in desc.items():

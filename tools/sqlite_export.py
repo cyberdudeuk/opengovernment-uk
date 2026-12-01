@@ -3,6 +3,7 @@ nothing for us to run). Also writes data/org-id.json: each body's identifiers in
 360Giving and the Open Contracting Data Standard (GB-COH for Companies House numbers, GB-CHC for charities in England and
 Wales). Only codes the register already holds are used. --negative proves the checks fail when they should."""
 import csv, json, pathlib, re, sqlite3, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]; DOCS = ROOT / "docs"
 ORGID = {"companies_house": ("GB-COH", re.compile(r"^[A-Z0-9]{8}$")), "charity_ew": ("GB-CHC", re.compile(r"^\d{6,8}$"))}
@@ -21,7 +22,7 @@ def check_orgid(o):
 
 
 def build():
-    D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources/opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    D = spine.load()
     R = D["r"]; o = org_ids(R)
     cl = json.loads((ROOT / "data/classification.json").read_text())["bodies"]
     web = json.loads((ROOT / "data/websites.json").read_text()); nat = json.loads((ROOT / "data/body-nations.json").read_text())

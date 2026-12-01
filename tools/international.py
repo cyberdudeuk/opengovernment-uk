@@ -3,6 +3,7 @@ Reads sources/evidence/international-bodies.json (every row cites an official pa
 register record and writes data/international.json for the nations page. Roles only: no personal names.
 --negative proves the checks fail when they should."""
 import collections, copy, json, pathlib, re, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OFFICIAL = re.compile(r"^https://([a-z0-9-]+\.)*(gov\.uk|parliament\.uk|legislation\.gov\.uk|caa\.co\.uk|metoffice\.gov\.uk|nationalcrimeagency\.gov\.uk|interpol\.int|publishing\.service\.gov\.uk)/")
@@ -11,7 +12,7 @@ PERSON = re.compile(r"\b(Rt Hon|MP\b|Sir |Dame |Baroness |Lord [A-Z]|Mr |Mrs |Ms
 
 def load():
     E = json.loads((ROOT / "sources/evidence/international-bodies.json").read_text())
-    D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources/opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    D = spine.load()
     return E, {r[0]: r for r in D["r"]}
 
 

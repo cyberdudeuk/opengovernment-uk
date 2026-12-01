@@ -8,6 +8,7 @@ For each body:
              process. The rule is typical for that kind of body, with the law or guidance it comes from.
 Writes data/classification.json. Election facts verified 22 November 2026 against the Acts on legislation.gov.uk."""
 import collections, json, pathlib, re, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]; SRC = ROOT / "sources"
 L = "https://www.legislation.gov.uk/"
@@ -215,7 +216,7 @@ def reach(nations, kind, fam, name):
     return "unstated", "Not stated"
 
 def build():
-    D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (SRC / "opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    D = spine.load()
     chains = json.loads((ROOT / "data/tree.json").read_text())["chains"]
     nat = json.loads((ROOT / "data/body-nations.json").read_text())
     desc = json.loads((SRC / "govuk-descriptions.json").read_text())

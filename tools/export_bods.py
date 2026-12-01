@@ -2,13 +2,14 @@
 official schema, with the public-sector relation carried in a namespaced extension (publicAccountability).
 Mapping rationale is in docs/bods-public-sector-profile.md; every statement cites its source file and fingerprint."""
 import hashlib, json, pathlib, re, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]; OUT = ROOT / "docs"; OUT.mkdir(exist_ok=True)
 BODS = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "vendor" / "bods-schema")  # official BODS 0.4 schema, pinned commit e8cc3fd
 T = json.loads((ROOT / "data" / "tree.json").read_text())
-BASE = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources" / "opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+BASE = spine.load()
 FAM = BASE["fam"]; REG = {r[0]: r for r in BASE["r"]}
 PUB = {"publicationDate": T["built"][:10], "bodsVersion": "0.4", "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
        "publisher": {"name": "OpenGovernment UK (pilot)", "url": "https://cyberdudeuk.github.io/opengovernment-uk/"}}  # OG-D72: the portal itself, never a private link

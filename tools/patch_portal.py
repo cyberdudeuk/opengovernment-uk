@@ -1,6 +1,7 @@
 """Build OpenGovernment UK 0.3.0 from the published 0.2.2 page plus the accountability tree.
 Every textual change is an exact replacement that must match once: if the base page changes, this fails loudly."""
 import collections, csv, hashlib, json, pathlib, re, subprocess, sys, io
+import spine  # the register spine with its source-backed corrections (OG-D86)
 import barcode, qrcode, qrcode.image.svg
 from barcode.writer import SVGWriter
 
@@ -69,7 +70,7 @@ ACC["clm"] = {"purpose": {x["key"]: [x["label"], x["explain"]] for x in _CL["met
 def _volumetrics():
     C = collections.Counter
     sa = json.loads((ROOT / "data/same-as.json").read_text())["groups"]; folded = {m for g in sa.values() for m in g["members"]}
-    reg = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources/opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))["r"]
+    reg = spine.load()["r"]
     opn = [r for r in reg if r[4] and r[0] not in folded]
     cl = _CL["bodies"]; web = json.loads((ROOT / "data/websites.json").read_text())
     lab = lambda facet, k: ACC["clm"][facet].get(k, [k])[0]
@@ -117,6 +118,7 @@ acc_json = json.dumps(ACC, ensure_ascii=False, separators=(",", ":")).replace("<
 
 # ---------- data block edits ----------
 m = re.search(r'(<script[^>]*id="data"[^>]*>)(.*?)(</script>)', h, re.S); D = json.loads(m.group(2))
+D["r"] = spine.load()["r"]  # the records with GOV.UK's own fields, the ONS date rule and evidenced amendments applied (OG-D86 to OG-D90)
 D["v"] = VER; D["built"] = T["built"]
 _DEC = json.loads((ROOT / "sources/evidence/reconciliation-decisions.json").read_text())["names"]  # decided name matches leave the queue
 _DONE = {(d["id"], d["ons"]) for d in _DEC}
@@ -167,6 +169,11 @@ STD_NEW = 'const std = [["Published for harvesting", "Every standard file at a s
 files_end = re.search(r'<script[^>]*id="files"[^>]*>.*?</script>', h, re.S).end()
 h = h[:files_end] + f'\n<script id="tree" type="application/json">{acc_json}</script>' + h[files_end:]
 h = once(h, STD_OLD, STD_NEW, "standards list")
+# OG-D88 and OG-D86: a record known only from ONS shows the date ONS's classification applies from, labelled as that,
+# not as the date it started; a record corrected in sources/evidence/register-amendments.json says so, with its source.
+h = once(h, '${r.start ? `<dt>Started</dt><dd>${esc(r.start)}</dd>` : ""}',
+         '${r.start ? `<dt>Started</dt><dd>${esc(r.start)}</dd>` : ""}${r.facts.ons_from ? `<dt>In ONS\'s classification from</dt><dd>${esc(r.facts.ons_from)} <span class="muted">(ONS Public Sector Classification Guide, ${esc(r.facts.ons_from_edition)}; not the date the body began)</span></dd>` : ""}${r.facts.corrections ? `<dt>Corrected</dt><dd>${r.facts.corrections.map(c => `${esc(c.what)} (<a href="${esc(c.url)}" rel="noopener">source</a>)`).join("<br>")}</dd>` : ""}',
+         "profile: ONS classification date and corrections")
 h = once(h, '$("#stdRows").innerHTML = std.map(s => `<tr><td>${esc(s[0])}</td><td>${esc(s[1])}</td></tr>`).join("");',
          '$("#stdRows").innerHTML = std.map(s => `<tr><td>${s[3] ? `<a href="${esc(s[3])}" rel="noopener">${esc(s[0])}</a>` : esc(s[0])}</td><td>${esc(s[1])}</td><td>${esc(s[2])}</td></tr>`).join("");', "standards rows")
 h = once(h, '<th scope="col">Standard</th><th scope="col">Where it applies</th></tr>', '<th scope="col">Standard</th><th scope="col">Where it applies</th><th scope="col">Status</th></tr>', "standards head")

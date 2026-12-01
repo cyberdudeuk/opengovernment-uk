@@ -17,6 +17,7 @@ and GLEIF give a member no family parent, so the official sources keep their pre
 
 Writes data/corporations.json. --negative proves the checks fail when broken."""
 import collections, copy, json, pathlib, re, sys
+import spine  # the register spine with its source-backed corrections (OG-D86)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEPTH = 8  # deeper than any recorded family; reaching it is reported, never silent
@@ -74,7 +75,7 @@ def evidence_errors(ev, R):
 
 
 def load():
-    D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', (ROOT / "sources/opengovernment-uk-0.2.2.html").read_text(), re.S).group(1))
+    D = spine.load()
     T = json.loads((ROOT / "data/tree.json").read_text())
     nat = json.loads((ROOT / "data/body-nations.json").read_text())
     cls = json.loads((ROOT / "data/classification.json").read_text())["bodies"]

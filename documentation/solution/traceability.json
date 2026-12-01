@@ -500,8 +500,8 @@
  },
  "components": {
   "C-REG": [
-   "Register spine (0.2.2)",
-   "sources/opengovernment-uk-0.2.2.html",
+   "Register spine (0.2.2, corrected through tools/spine.py)",
+   "tools/spine.py",
    [
     "CHK-known_answers"
    ],
