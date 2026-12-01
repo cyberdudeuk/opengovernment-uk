@@ -126,7 +126,7 @@ const actl=x=>(ACTL[x.ak]||{label:"Not yet worked out"}).label,where=x=>x.j?x.j:
 document.querySelectorAll(".icard .badge").forEach((b,i)=>b.innerHTML=icon(["landmark","cog","scale"][i]));
 const B=[["legislature","Law-makers","--leg","landmark","The parliament or assembly that makes laws, and the bodies that work for it."],["executive","Government and public services","--exe","cog","Governments, councils and the organisations that run public services."],["judiciary","Courts and judges","--jud","scale","Courts and tribunals that settle disputes, and the bodies that run them."]],order=["EN","SC","WA","NI","UK","GB","OT","CD"];
 const NC={EN:"England",SC:"Scotland",WA:"Wales",NI:"Northern Ireland",UK:"Whole UK",GB:"Extent not stated",OT:"Overseas Territories",CD:"Crown Dependencies"},LN={cy:"Welsh",gd:"Scottish Gaelic",ga:"Irish",sco:"Scots"};
-const sw=k=>["EN","SC","WA","NI","UK"].includes(k)?`<span class="sw" style="--c:var(--n${k})" aria-hidden="true"></span>`:k==="GB"?`<span class="sw gb" aria-hidden="true"></span>`:"";
+const SWK={EN:"EN",SC:"SC",WA:"WA",NI:"NI",UK:"UK"};const sw=k=>Object.hasOwn(SWK,k)?`<span class="sw" style="--c:var(--n${SWK[k]})" aria-hidden="true"></span>`:k==="GB"?`<span class="sw gb" aria-hidden="true"></span>`:"";  // OG-D91: fixed strings only, never the key itself
 const chip=k=>`<span class="chip" title="${esc(NC[k]||k)}">${sw(k)}${esc(k)}</span>`;
 const tabs=document.getElementById("tabs");tabs.innerHTML=order.map((k,i)=>`<button role="tab" id="t-${k}" aria-selected="${i===0}" aria-controls="panel" tabindex="${i===0?0:-1}" data-k="${k}">${sw(k)}${esc(N[k].name)}</button>`).join("");
 const apex=(xs,label)=>xs&&xs.length?`<p class="apex"><b>${label}:</b> ${xs.map(a=>`${esc(a.name)}${a.basis?` <small>(${a.url?`<a href="${esc(a.url)}">${esc(a.basis)}</a>`:esc(a.basis)})</small>`:""}`).join("; ")}</p>`:"";
@@ -161,7 +161,8 @@ function table(n){const rows=B.flatMap(b=>Object.values(n.branches[b[0]]).flat()
  <div class="tablewrap"><table><caption>${rows.length} bodies${rows.length>lim?`, showing the first ${lim}`:""}. Use “Sort by” or a column heading to sort.</caption><thead><tr>${th("name","Name")}${th("type","Type")}${th("purpose","What it is for")}${th("activity","What it does")}${th("where","Where it works")}${th("formed","How it is run")}${th("branch","Part of the state")}</tr></thead><tbody>${out.join("")}</tbody></table></div>
  ${rows.length>lim?`<p style="margin-top:8px"><button type="button" class="seg" id="more" style="font:inherit;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink)">Show ${Math.min(200,rows.length-lim)} more</button></p>`:""}`}
 function countUp(el){const t=+el.dataset.n;if(REDUCED||t<20){el.textContent=t.toLocaleString("en-GB");return}let s=null;const step=ts=>{s=s||ts;const p=Math.min(1,(ts-s)/700);el.textContent=Math.round(t*(1-Math.pow(1-p,3))).toLocaleString("en-GB");if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-function show(k,keepFocus){cur=k;const n=N[k],tot=B.reduce((s,b)=>s+n.counts[b[0]],0);
+const NKEY=Object.fromEntries(Object.keys(N).map(x=>[x,x]));  // OG-D91: a key from the page becomes the data's own string before it is used
+function show(k,keepFocus){if(!Object.hasOwn(NKEY,k))return;k=NKEY[k];cur=k;const n=N[k],tot=B.reduce((s,b)=>s+n.counts[b[0]],0);
  document.querySelectorAll("[role=tab]").forEach(t=>{const on=t.dataset.k===k;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1});
  const f=x=>!q||x.name.toLowerCase().includes(q),ukn=["EN","SC","WA","NI"].includes(k)?B.reduce((s,b)=>s+N.UK.counts[b[0]],0):0;
  const pn=document.getElementById("panel");pn.className=["EN","SC","WA","NI","UK"].includes(k)?"panelnat":"";pn.style.setProperty("--c",["EN","SC","WA","NI","UK"].includes(k)?`var(--n${k})`:"var(--hi)");
@@ -193,7 +194,7 @@ document.getElementById("un").innerHTML=ALL.unplaced.map(x=>`<li>${esc(x.name)} 
  const RING=[["SC",118,100,"Scotland",68,62],["NI",182,100,"Northern|Ireland",232,58],["WA",118,160,"Wales",68,212],["EN",182,160,"England",232,212]];
  const SAT=[["UK",150,18,"Whole UK","--nUK",168,15,"start"],["CD",22,262,"Crown|Dependencies","--nGB",40,256,"start"],["OT",278,262,"Overseas|Territories","--nGB",260,256,"end"]];
  const lab=(x,y,t,k,anchor)=>{const ls=t.split("|");return `<text x="${x}" y="${y}" text-anchor="${anchor||"middle"}">${ls.map((l,i)=>`<tspan x="${x}" dy="${i?13:0}">${esc(l)}</tspan>`).join("")}<tspan class="n" x="${x}" dy="13">${tot(k).toLocaleString("en-GB")} bodies</tspan></text>`};
- const node=(k,inner,cls,name)=>N[k]?`<g class="node ${cls}" role="button" tabindex="0" data-k="${k}" aria-label="${esc(name.replace("|"," "))}: ${tot(k)} bodies. Show them">${inner}</g>`:"";
+ const node=(k,inner,cls,name)=>N[k]?`<g class="node ${cls}" role="button" tabindex="0" data-k="${esc(k)}" aria-label="${esc(name.replaceAll("|"," "))}: ${tot(k)} bodies. Show them">${inner}</g>`:"";
  svg.innerHTML=`<circle class="orbit" cx="150" cy="130" r="116"/>`+
   RING.map(([k,x,y,t,lx,ly],i)=>node(k,`<g class="drift" style="--d:${11+i*2.5}s;animation-delay:-${i*3}s"><circle cx="${x}" cy="${y}" r="50" style="--c:var(--n${k})"/></g>${lab(lx,ly,t,k)}`,"ring",t)).join("")+
   SAT.map(([k,x,y,t,c,lx,ly,an])=>node(k,`<circle cx="${x}" cy="${y}" r="12" style="--c:var(${c})"/>${lab(lx,ly,t,k,an)}`,"sat",t)).join("");

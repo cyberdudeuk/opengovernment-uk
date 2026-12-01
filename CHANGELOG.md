@@ -11,6 +11,7 @@ Notable changes to this repository, newest first.
 - 538 ONS-only records no longer show ONS's classification date as the date they started; it is shown, labelled, as the date ONS's classification applies from (OG-D88)
 - Open bodies under a closed parent are listed with what the sources say, and a new case stops the build (OG-D89)
 - BIST's start date is 21 July 2026, not 1 January; UK Shared Business Services and British Technology Investments are executive NDPBs. Each correction shows its source on the profile (OG-D90)
+- Four places on the nations and org chart pages where a value read back from the page reached HTML unescaped (CodeQL; OG-D91)
 
 ### Fixed (2026-11-29)
 
