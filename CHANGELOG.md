@@ -4,6 +4,10 @@ Notable changes to this repository, newest first.
 
 ## Unreleased
 
+### Added (2026-12-05)
+
+- A mirror to Microsoft Fabric OneLake (.github/workflows/onelake-mirror.yml, .onelake-mirror.yaml): the register's data, published files, sources and evidence are copied to a Fabric lakehouse under Files/opengovernment-uk/, and everything shaped like a table becomes a Delta table starting ogu_ (about 130), so the register shows in the OneLake catalog. Each file's licence, as in REUSE.toml, is recorded in ogu_mirror_manifest. Uses the shared mirror script in cyberdudeuk/dq-commons, into the same lakehouse as dq-commons and the GitHub repos asset catalogue. Signs in through an Entra ID federated credential, so no secret is stored; does nothing until four repository variables are set
+
 ### Fixed (2026-12-01)
 
 - One loader for the register's records (tools/spine.py), so a correction reaches every page and feed alike (OG-D86)

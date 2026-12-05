@@ -1,0 +1,25 @@
+# What onelake_mirror.py (from cyberdudeuk/dq-commons, integrations/fabric/) copies to the Fabric lakehouse.
+# See .github/workflows/onelake-mirror.yml. The register and its evidence only: code, pages and third-party
+# schemas are not mirrored.
+name: opengovernment-uk     # its folder in the lakehouse: Files/opengovernment-uk/...
+table_prefix: ogu           # starts every table name
+include:
+  - data                    # the register's build data
+  - docs                    # the published register: CSV, JSON, JSON-LD, FollowTheMoney, BODS, OpenAPI
+  - sources                 # source snapshots and evidence
+  - documentation/solution  # ontology, knowledge graph, personas, traceability
+  - agent/evals.json
+exclude:
+  - "docs/assets/*"
+  - "docs/sitemap.xml"
+# Licences as in REUSE.toml (the last matching path wins)
+licence:
+  - {path: "*", licence: "MIT"}
+  - {path: "documentation/*", licence: "CC-BY-4.0"}
+  - {path: "agent/*", licence: "CC-BY-4.0"}
+  - {path: "data/*", licence: "OGL-UK-3.0 (contains public sector information)"}
+  - {path: "docs/*", licence: "OGL-UK-3.0 (contains public sector information)"}
+  - {path: "sources/*", licence: "OGL-UK-3.0 (contains public sector information)"}
+  - {path: "sources/evidence/*", licence: "Each source's own terms, recorded in the file"}
+  - {path: "sources/gleif-level2.json", licence: "CC0-1.0 (GLEIF)"}
+  - {path: "sources/vendor/*", licence: "ISC (world-atlas); Natural Earth data public domain"}
