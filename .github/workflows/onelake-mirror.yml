@@ -52,10 +52,13 @@ jobs:
     if: vars.FABRIC_WORKSPACE != '' && vars.FABRIC_LAKEHOUSE != '' && vars.AZURE_CLIENT_ID != '' && github.repository == 'cyberdudeuk/opengovernment-uk'
     permissions:
       contents: read
-      id-token: write   # lets the job ask GitHub for an identity token to swap for an Entra ID token
+      # write needed: id-token, so the job can ask GitHub for an identity token to swap for an Entra ID token
+      id-token: write
     steps:
       - name: Get this repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Get the shared mirror script (cyberdudeuk/dq-commons, public)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
