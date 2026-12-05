@@ -1,0 +1,35 @@
+# publiccode.yml: machine-readable description for public sector software catalogues.
+# Standard: https://yml.publiccode.tools  Drafted from the launchpad card and CITATION.cff, following the
+# dq-commons pattern. legal.license restates the repository's own licence files; it changes no licence.
+# No email address is given: contact is by the contact form only.
+publiccodeYmlVersion: '0'
+name: OpenGovernment UK
+url: https://github.com/cyberdudeuk/opengovernment-uk
+landingURL: https://cyberdudeuk.github.io/opengovernment-uk/
+softwareVersion: 0.3.0
+releaseDate: '2026-11-22'
+platforms:
+- web
+categories:
+- data-visualization
+developmentStatus: development
+softwareType: standalone/web
+description:
+  en:
+    shortDescription: 'One register of the UK state: every public body the official registers know about, who it answers to,
+      who pays for it and who owns it, with each...'
+    longDescription: 'One register of the UK state: every public body the official registers know about, who it answers to,
+      who pays for it and who owns it, with each fact traced to the source it came from. It is for: Anyone who needs to know
+      how a public body fits into the state: researchers, journalists, data teams and civic technologists. Status, as the
+      project states it: Prototype: pilot, version 0.3.0.'
+    documentation: https://cyberdudeuk.github.io/opengovernment-uk/
+legal:
+  license: MIT AND CC-BY-4.0 AND OGL-UK-3.0
+maintenance:
+  type: community
+  contacts:
+  - name: OpenGovernment UK maintainers (contact form only)
+localisation:
+  localisationReady: false
+  availableLanguages:
+  - en
