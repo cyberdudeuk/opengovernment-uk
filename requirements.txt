@@ -4,8 +4,8 @@ odfpy==1.4.1
 openpyxl==3.1.5
 pandas==3.1.2
 python-barcode==0.16.1
-qrcode==8.2
-ruff==0.17.7
+qrcode==8.3.1
+ruff==0.17.8
 rdflib==7.6.0
 libcovebods==0.16.0
 reuse==6.3.0
