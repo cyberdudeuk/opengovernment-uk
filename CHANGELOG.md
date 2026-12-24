@@ -4,6 +4,10 @@ Notable changes to this repository, newest first.
 
 ## Unreleased
 
+### Fixed (2026-12-24)
+
+- The portal's QR code is redrawn with qrcode 8.3.1, which Dependabot #23 brought in. The new version draws the same link with a different pattern, so the committed docs/index.html no longer matched a fresh build and Checks failed (OG-D76 freshness check). Only the QR code's SVG changes.
+
 ### Added (2026-12-05)
 
 - A mirror to Microsoft Fabric OneLake (.github/workflows/onelake-mirror.yml, .onelake-mirror.yaml): the register's data, published files, sources and evidence are copied to a Fabric lakehouse under Files/opengovernment-uk/, and everything shaped like a table becomes a Delta table starting ogu_ (about 130), so the register shows in the OneLake catalog. Each file's licence, as in REUSE.toml, is recorded in ogu_mirror_manifest. Uses the shared mirror script in cyberdudeuk/dq-commons, into the same lakehouse as dq-commons and the GitHub repos asset catalogue. Signs in through an Entra ID federated credential, so no secret is stored; does nothing until four repository variables are set
