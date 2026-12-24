@@ -788,8 +788,8 @@
    "holds_now": "organisation names and GOV.UK slugs per GitHub account",
    "reads": "ids.github, ids.govuk_slug",
    "status": "proposed",
-   "portal": "https://cyberdudeuk.github.io/github-repos-asset-catalogue/",
-   "repo": "https://github.com/cyberdudeuk/github-repos-asset-catalogue"
+   "portal": "https://gds-dtx.github.io/github-repos-asset-catalogue/",
+   "repo": "https://github.com/gds-dtx/github-repos-asset-catalogue"
   },
   {
    "id": "dcat-ap-uk",
@@ -797,8 +797,8 @@
    "holds_now": "publisher URIs",
    "reads": "id as dct:publisher, state.jsonld",
    "status": "proposed",
-   "portal": "https://cyberdudeuk.github.io/dcat-ap-uk/",
-   "repo": "https://github.com/cyberdudeuk/dcat-ap-uk"
+   "portal": "https://gds-dtx.github.io/dcat-ap-uk/",
+   "repo": "https://github.com/gds-dtx/dcat-ap-uk"
   }
  ],
  "peers": [
