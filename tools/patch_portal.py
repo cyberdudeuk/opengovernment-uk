@@ -149,8 +149,8 @@ c["consumers"] += [{"app": "dcat-ap-uk", "holds_now": "publisher URIs", "reads":
 # Only apps with a live public portal AND a public repository are listed (checked 22 Nov 2026 against the account's repo
 # list and each portal's address). Internal apps are not named on a public site (OG-D34).
 PUBLIC_APPS = {
-    "GitHub Repos Asset Catalogue": ("https://cyberdudeuk.github.io/github-repos-asset-catalogue/", "https://github.com/cyberdudeuk/github-repos-asset-catalogue"),
-    "dcat-ap-uk": ("https://cyberdudeuk.github.io/dcat-ap-uk/", "https://github.com/cyberdudeuk/dcat-ap-uk"),
+    "GitHub Repos Asset Catalogue": ("https://gds-dtx.github.io/github-repos-asset-catalogue/", "https://github.com/gds-dtx/github-repos-asset-catalogue"),
+    "dcat-ap-uk": ("https://gds-dtx.github.io/dcat-ap-uk/", "https://github.com/gds-dtx/dcat-ap-uk"),
 }
 c["consumers"] = [dict(x, portal=PUBLIC_APPS[x["app"]][0], repo=PUBLIC_APPS[x["app"]][1]) for x in c["consumers"] if x["app"] in PUBLIC_APPS]
 if {x["app"] for x in c["consumers"]} != set(PUBLIC_APPS): sys.exit(f"public consumer missing: {set(PUBLIC_APPS) - {x['app'] for x in c['consumers']}}")

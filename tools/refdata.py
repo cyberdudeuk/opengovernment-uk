@@ -54,8 +54,8 @@ for i, name, owner, role, kind, url, q in UP:
         time.sleep(0.4)
     else: row["best"] = None; row["catalogue_note"] = "not a UK government dataset; not expected in the catalogue"
     out["upstream"].append(row)
-PUBLIC_APPS = {"GitHub Repos Asset Catalogue": ("https://cyberdudeuk.github.io/github-repos-asset-catalogue/", "https://github.com/cyberdudeuk/github-repos-asset-catalogue"),
-               "dcat-ap-uk": ("https://cyberdudeuk.github.io/dcat-ap-uk/", "https://github.com/cyberdudeuk/dcat-ap-uk")}  # public portal AND public repo only (OG-D34)
+PUBLIC_APPS = {"GitHub Repos Asset Catalogue": ("https://gds-dtx.github.io/github-repos-asset-catalogue/", "https://github.com/gds-dtx/github-repos-asset-catalogue"),
+               "dcat-ap-uk": ("https://gds-dtx.github.io/dcat-ap-uk/", "https://github.com/gds-dtx/dcat-ap-uk")}  # public portal AND public repo only (OG-D34)
 DOWN = [d for d in DOWN if d[1] in PUBLIC_APPS]
 for i, app, holds, reads, status in DOWN:
     out["downstream"].append({"id": i, "app": app, "holds_now": holds, "reads": reads, "status": status, "portal": PUBLIC_APPS[app][0], "repo": PUBLIC_APPS[app][1]})

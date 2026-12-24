@@ -6,6 +6,7 @@ Notable changes to this repository, newest first.
 
 ### Fixed (2026-12-24)
 
+- The portal and the reference data link DCAT-AP-UK and the GitHub Repos Asset Catalogue at gds-dtx, where both projects moved on 9 December 2026. GitHub does not redirect Pages sites after a move.
 - The portal's QR code is redrawn with qrcode 8.3.1, which Dependabot #23 brought in. The new version draws the same link with a different pattern, so the committed docs/index.html no longer matched a fresh build and Checks failed (OG-D76 freshness check). Only the QR code's SVG changes.
 
 ### Added (2026-12-05)
